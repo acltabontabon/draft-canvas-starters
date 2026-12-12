@@ -769,6 +769,23 @@ export const weeb: Pack = {
             rect(4, 66, 78, 12, 3, ink(k.L, 4.5)) +
             rect(29, 90, 28, 8, 2, paint(k.C, k.L, 4.5))
           );
+        // A virtual pet in its egg, on a key ring: somebody raised it, and now it answers whoever
+        // presses the buttons.
+        case 'model':
+          return (
+            circle(43, 8, 5.5, ink(k.L, 4)) +
+            path('M43 97Q11 97 11 60Q11 17 43 14Q75 17 75 60Q75 97 43 97Z', body(k)) +
+            cel(k, 'M54 16.5Q72 24 72.2 60Q72 92 43 94.2Q62 86 62 58Q62 32 54 16.5Z') +
+            rect(24, 32, 38, 31, 6, paint(GLASS, k.L, 4.5)) +
+            path('M33 58V50Q33 41 43 41Q53 41 53 50V58Z', flat(k.L)) +
+            circle(39, 50, 2.4, flat(WHITE)) +
+            circle(47, 50, 2.4, flat(WHITE)) +
+            hi('M29 38H40', 2.5, 0.9) +
+            circle(28, 76, 5.5, paint(VERMILION, k.L, 3.5)) +
+            circle(43, 81, 5.5, paint(SUN, k.L, 3.5)) +
+            circle(58, 76, 5.5, paint(k.C, k.L, 3.5)) +
+            hi('M17.5 50Q19 32 31 23', 3)
+          );
       }
     },
 

@@ -929,6 +929,27 @@ export const cute: Pack = {
             path('M58.5 76.5L63 81L71.5 71', paint('none', MILK, 4))
           );
         }
+        // A crystal ball on its cushion: it has seen enough to guess what comes next, the stars
+        // inside it joined up.
+        case 'model': {
+          const ball = C(43, 38, 31);
+          const base = P('M24 68Q43 60 62 68L69 87Q70 93 64 93H22Q16 93 17 87Z');
+          return (
+            sticker(base, ball) +
+            base(paint(k.F)) +
+            base(soft(k, 0.45)) +
+            ball(paint(GLASS)) +
+            path(moon(43, 38, 31), shade(k, 0.2)) +
+            path('M30 30L55 26M30 30L57 47M32 50L55 26M32 50L57 47', `${line(k, 2.6)} opacity="0.5"`) +
+            star(30, 30, 6.5, paint(BUTTER, HONEY, 2)) +
+            star(32, 50, 6.5, paint(BUTTER, HONEY, 2)) +
+            star(55, 26, 6.5, paint(BERRY, k.L, 2)) +
+            star(57, 47, 6.5, paint(BERRY, k.L, 2)) +
+            ball(line(k, W)) +
+            gloss(24, 20, 0.8) +
+            face(k, 43, 77, 0.72, 13)
+          );
+        }
       }
     },
 

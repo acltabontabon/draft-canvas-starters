@@ -660,6 +660,20 @@ export const cyberpunk: Pack = {
             tube('M23 49L35 61M35 49L23 61', MAG, 4.5, 6) +
             line('M46 55H59', k.T, 4, 0.75)
           );
+        // A neural core: a sealed cell of weights, two lamps in and two out, every one wired to
+        // both across.
+        case 'model':
+          return (
+            neon(k, '24,5 62,5 81,50 62,95 24,95 5,50', 5, 7) +
+            lit(k, '25.5,7.5 60.5,7.5 57.5,14.5 28.5,14.5') +
+            shade('28.5,85.5 57.5,85.5 60.5,92.5 25.5,92.5') +
+            line('M29 35H57M29 65H57M29 35L57 65M29 65L57 35', k.L, 3, 0.9) +
+            lamp(29, 35, 5.5, CYN) +
+            lamp(29, 65, 5.5, CYN) +
+            lamp(57, 35, 5.5, MAG) +
+            lamp(57, 65, 5.5, YEL) +
+            toneD(box(1, 46, 5, 8) + box(80, 46, 5, 8), CHR)
+          );
       }
     },
 

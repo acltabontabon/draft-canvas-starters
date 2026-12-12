@@ -552,6 +552,18 @@ export const matchPoint: Pack = {
             path('M24 57L37 70L61 43', ink(WHITE, 9)) +
             ball(43, 25, 10)
           );
+        // A drill grooved until it plays itself: two who hit, two balls sent, every line of it
+        // drawn in.
+        case 'model':
+          return (
+            path('M20 24H66M20 76H66M20 24L66 76M20 76L66 24', ink(k.L, W)) +
+            circle(20, 24, 15, block(k)) +
+            circle(20, 76, 15, block(k)) +
+            glint('M11 20Q13 13 20 11', 4, 0.85) +
+            glint('M11 72Q13 65 20 63', 4, 0.85) +
+            ball(66, 24, 15) +
+            ball(66, 76, 15)
+          );
       }
     },
 

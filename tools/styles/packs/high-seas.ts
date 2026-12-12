@@ -735,6 +735,28 @@ export const highSeas: Pack = {
                 circle(0, -42, 4.5, paint(BRASS, k.L, 3.5)),
             )
           );
+        // An astrolabe on its ring: the sky was worked out once and cut into the brass, and now
+        // anyone who holds it up gets an answer.
+        case 'model': {
+          const ticks = Array.from({ length: 12 }, (_, i) => {
+            const a = (i * Math.PI) / 6;
+            return `M${n(43 + 29.5 * Math.cos(a))} ${n(58 + 29.5 * Math.sin(a))}L${n(43 + 34 * Math.cos(a))} ${n(58 + 34 * Math.sin(a))}`;
+          }).join('');
+          return (
+            circle(43, 9, 6, ink(k.L, 4.5)) +
+            path('M43 15V22', ink(k.L, 6)) +
+            circle(43, 58, 37.5, body(k)) +
+            roundShade(k, 43, 58, 31.5, 8) +
+            roundGlint(43, 58, 32, 3) +
+            path(ticks, ink(k.L, 2.6)) +
+            circle(43, 58, 25, ink(BRASS, 3.5)) +
+            path('M31 49H55M31 67H55M31 49L55 67M31 67L55 49', ink(k.L, 3)) +
+            stud(k, 31, 49, 5) +
+            stud(k, 31, 67, 5) +
+            circle(55, 49, 5, paint(OX, k.L, 2.5)) +
+            circle(55, 67, 5, paint(OX, k.L, 2.5))
+          );
+        }
       }
     },
 

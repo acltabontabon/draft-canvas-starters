@@ -612,6 +612,23 @@ export const professional: Pack = {
             path('M30 48L39 57L55 38', paint('none', AMBER, 6))
           );
         }
+        // A small network, standing on its own: two nodes in, two out, each wired to both, and
+        // the answer picked out.
+        case 'model':
+          return (
+            path('M19 22H65M19 74H65M19 22L65 74M19 74L65 22', edge(k, D + 0.5)) +
+            circle(24, 27, 13, tint(k)) +
+            circle(24, 79, 13, tint(k)) +
+            circle(70, 27, 13, tint(k)) +
+            circle(70, 79, 13, tint(k)) +
+            circle(19, 22, 13, body(k)) +
+            circle(19, 74, 13, body(k)) +
+            path(arcHi(19, 22, 8.5) + arcHi(19, 74, 8.5), glint(2.5, 0.5)) +
+            circle(65, 22, 13, chip(k)) +
+            circle(65, 74, 13, chip(k)) +
+            path(crescent(65, 22, 10.5, 1.3) + crescent(65, 74, 10.5, 1.3), dusk(0.2)) +
+            circle(65, 22, 5, paint(AMBER, k.F, 2.5))
+          );
       }
     },
 

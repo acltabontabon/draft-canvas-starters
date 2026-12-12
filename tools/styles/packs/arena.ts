@@ -692,6 +692,18 @@ export const arena: Pack = {
             path('M25 45.5L38 59.5L62 29.5', lineOp(GOLD_HI, 2, 0.8)) +
             gem(43, 80, 5, 5, CYAN, { table: false })
           );
+        // A lattice of soul-gems, set in a lozenge: two that take in, two that answer, each joined
+        // to both. What the training left behind.
+        case 'model':
+          return (
+            plate(k, P('43,2 84,50 43,98 2,50'), 5.5) +
+            path('M29 36H57M29 64H57M29 36L57 64M29 64L57 36', lineOp(SH, 6.5, 0.5)) +
+            path('M29 36H57M29 64H57M29 36L57 64M29 64L57 36', line(k.L, 2.8)) +
+            gem(29, 36, 6.5, 6.5, k.C, { table: false }) +
+            gem(29, 64, 6.5, 6.5, k.C, { table: false }) +
+            gem(57, 36, 6.5, 6.5, CYAN, { glow: true, table: false }) +
+            gem(57, 64, 6.5, 6.5, CYAN, { glow: true, table: false })
+          );
       }
     },
 

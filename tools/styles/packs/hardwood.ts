@@ -538,6 +538,18 @@ export const hardwood: Pack = {
             rect(8, 5, 70, 80, 7, ln(k.L, W)) +
             path('M36 46L46.5 56.5L66 32', ln(WHITE, 9))
           );
+        // A passing drill run until it runs itself: two who pass, two balls caught, every pass
+        // drawn in.
+        case 'model':
+          return (
+            path('M20 24H66M20 76H66M20 24L66 76M20 76L66 24', ln(k.L, W)) +
+            circle(20, 24, 15, body(k, k.C, 5)) +
+            circle(20, 76, 15, body(k, k.C, 5)) +
+            glint(20, 24, 15) +
+            glint(20, 76, 15) +
+            ball(k, 66, 24, 15) +
+            ball(k, 66, 76, 15)
+          );
       }
     },
 

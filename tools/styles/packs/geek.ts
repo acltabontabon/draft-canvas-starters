@@ -896,6 +896,21 @@ export const geek: Pack = {
             ], 'first') +
             px(k.C, [41, 62, 4, 4])
           );
+        case 'model':
+          // A cartridge: what was trained is burned in, so you slot it in and it runs. A little
+          // net of lamps on its label, gold fingers at its foot.
+          return (
+            solid(k, [
+              [10, 8, 66, 72],
+              [18, 80, 50, 14],
+            ]) +
+            pxa(INK, 0.35, [20, 14, 46, 3], [20, 20, 46, 3]) +
+            screen(k, [20, 30, 46, 40]) +
+            px(k.C, [32, 40, 22, 3], [32, 58, 22, 3], [41, 40, 4, 21]) +
+            lamp(CYAN, [[25, 37, 8, 8], [25, 55, 8, 8]], 'none') +
+            lamp(AMBER, [[53, 37, 8, 8], [53, 55, 8, 8]], 'none') +
+            px(AMBER, [23, 85, 5, 9], [32, 85, 5, 9], [41, 85, 5, 9], [50, 85, 5, 9], [59, 85, 5, 9])
+          );
       }
     },
 

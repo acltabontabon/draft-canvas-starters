@@ -684,6 +684,21 @@ export const highFantasy: Pack = {
             glint('M27 53L38 65', 1.8) +
             path('M8 5H78V46Q78 80 43 97Q8 80 8 46Z', line(k, 5.5))
           );
+        // An enchanted hand mirror: ask, and it answers. In its glass, four gilt stars, each
+        // bound to two.
+        case 'model':
+          return (
+            path('M37 68H49V91Q49 97 43 97Q37 97 37 91Z', body(k, 5)) +
+            path('M37 79H49', paint('none', GOLD, 4)) +
+            circle(43, 38, 34.5, body(k, 5.5)) +
+            sh(k, 'M67.4 13.6A34.5 34.5 0 0 1 18.6 62.4A40 40 0 0 0 67.4 13.6Z') +
+            circle(43, 38, 26, paint(LAPIS, GOLD_D, 6)) +
+            circle(43, 38, 26, paint('none', GOLD, 3.5)) +
+            path('M32 30L54 27M32 30L56 47M33 50L54 27M33 50L56 47', o(paint('none', VELLUM, 2), 0.75)) +
+            stars([32, 30, 6], [33, 50, 6], [54, 27, 6], [56, 47, 6]) +
+            hi('M22.5 34Q25 21 38 17.5', 2.5, 0.55) +
+            gem(43, 4.5, 4.5, 4.5, paint(VERM, k.T, 1.5))
+          );
       }
     },
 
