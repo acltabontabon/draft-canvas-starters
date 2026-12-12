@@ -24,6 +24,7 @@ const PEACH = '#ffb38a';
 const BUTTER = '#ffd257';
 const HONEY = '#e79c1f';
 const MINT = '#86dfc0';
+const MINT_D = '#3fa98a';
 const GLASS = '#dff1ff';
 const LILAC = '#c5aaff';
 const MILK = '#ffffff';
@@ -872,6 +873,60 @@ export const cute: Pack = {
             face(k, 43, 38, 0.78, 12.5) +
             star(67, 16, 11, paint(BUTTER, HONEY, 2.5)) +
             glint(21, 21, 0.6)
+          );
+        }
+        // A parcel ready for the post: taped shut down the middle, a heart for its stamp.
+        case 'package': {
+          const box = R(7, 11, 72, 80, 11);
+          const tape = P('M33 11H53V38L48 34.5L43 38L38 34.5L33 38Z');
+          return (
+            sticker(box) +
+            box(paint(k.F)) +
+            path('M9.5 30H76.5V19Q76.5 13.5 71 13.5H15Q9.5 13.5 9.5 19Z', tint(k, 0.3)) +
+            path(foot(7, 11, 72, 80, 11, 7), shade(k, 0.18)) +
+            path('M9.5 30H76.5', `${line(k, 3)} opacity="0.45"`) +
+            tape(paint(k.C, k.L, 3.5)) +
+            box(line(k, W)) +
+            heart(43, 23, 1.05, MILK) +
+            rect(14, 18, 13, 4, 2, shine(0.8)) +
+            face(k, 43, 57, 1.02) +
+            path('M58 79H69M63 84.5H69', `${line(k, 3)} opacity="0.4"`)
+          );
+        }
+        // Two curly braces hugging the one little thing that fits between them just right.
+        case 'schema': {
+          const left = 'M23 9Q12 9 12 20V39Q12 50 5.5 50Q12 50 12 61V80Q12 91 23 91';
+          const right = 'M63 9Q74 9 74 20V39Q74 50 80.5 50Q74 50 74 61V80Q74 91 63 91';
+          const bean = C(43, 50, 18);
+          const tube = (d: string): string => path(d, paint('none', k.L, 13)) + path(d, paint('none', k.F, 4.5)) + path(d, `${paint('none', k.C, 4.5)} opacity="0.45"`);
+          return (
+            group('translate(1 3)', path(left + right, `${paint('none', COCOA, 13 + RIM)} opacity="0.15"`)) +
+            cast(bean) +
+            path(left + right, paint('none', MILK, 13 + RIM)) +
+            edge(bean) +
+            tube(left) +
+            tube(right) +
+            bean(paint(k.F)) +
+            path(moon(43, 50, 18), shade(k, 0.2)) +
+            bean(line(k, W)) +
+            glint(34, 40, 0.5) +
+            face(k, 43, 49.5, 0.7, 10.5)
+          );
+        }
+        // A little guard's shield, and the mint badge that says yes, come in.
+        case 'policy': {
+          const shield = P('M43 6Q59 16 74 14.5Q79 14 79 19V44Q79 73 43 92Q7 73 7 44V19Q7 14 12 14.5Q27 16 43 6Z');
+          const badge = C(65, 76, 13);
+          return (
+            sticker(shield, badge) +
+            shield(paint(k.F)) +
+            path('M43 16Q57 24 70 23.5V44Q70 67 43 82Q16 67 16 44V23.5Q29 24 43 16Z', tint(k, 0.3)) +
+            path('M76.5 20V44Q76.5 71 43 89Q68 70 68 44V22.5Q73 22.5 76.5 20Z', shade(k, 0.2)) +
+            shield(line(k, W)) +
+            gloss(22, 25, 0.7) +
+            face(k, 43, 44, 0.95, 15) +
+            badge(paint(MINT, MINT_D, 3.5)) +
+            path('M58.5 76.5L63 81L71.5 71', paint('none', MILK, 4))
           );
         }
       }

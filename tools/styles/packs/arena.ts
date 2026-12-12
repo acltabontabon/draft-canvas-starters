@@ -662,6 +662,36 @@ export const arena: Pack = {
             path('M28 67L43 55L58 67M28 82L43 70L58 82', line(GOLD, 5.5)) +
             path('M28 65L43 53L46 55.5L31 67.5ZM28 80L43 68L46 70.5L31 82.5Z', fillOp(GOLD_HI, 0.7))
           );
+        // A supply crate from the shop, seen from just above: strapped both ways in gold, a jewel
+        // where the straps cross.
+        case 'package':
+          return (
+            plate(k, P('15,5 71,5 83,25 3,25'), 4) +
+            plate(k, box(3, 25, 80, 71), 4.5) +
+            solid(P('37,5 49,5 50.5,25 35.5,25'), 1.5, GOLD) +
+            solid(box(35.5, 25, 15, 71), 2, GOLD) +
+            solid(box(3, 53, 80, 13), 2, GOLD) +
+            poly(S(box(3, 25, 80, 5)), fillOp(SH, 0.35)) +
+            gem(43, 59.5, 13, 13, CYAN, { glow: true })
+          );
+        // A rune slab that says what shape a thing must take: two braces cut in it, and the one
+        // jewel that fits between them.
+        case 'schema':
+          return (
+            plate(k, P('43,2 81,17 81,90 73,98 13,98 5,90 5,17'), 4.5) +
+            rod('M33 26L25 33V47L18 54L25 61V75L33 82', k.L, 5.5) +
+            rod('M53 26L61 33V47L68 54L61 61V75L53 82', k.L, 5.5) +
+            gem(43, 54, 8, 8, CYAN, { glow: true })
+          );
+        // A warden's shield: what it lets pass is ticked in gold.
+        case 'policy':
+          return (
+            plate(k, P('43,2 80,11 80,52 66,79 43,98 20,79 6,52 6,11'), 6) +
+            path('M25 47L38 61L62 31', line(SH, 11)) +
+            path('M25 47L38 61L62 31', line(GOLD, 7)) +
+            path('M25 45.5L38 59.5L62 29.5', lineOp(GOLD_HI, 2, 0.8)) +
+            gem(43, 80, 5, 5, CYAN, { table: false })
+          );
       }
     },
 

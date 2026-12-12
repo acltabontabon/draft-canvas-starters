@@ -33,7 +33,7 @@ export const DATABASES = ['generic', 'sql', 'nosql', 'cache', 'file-system', 'ob
 export const QUEUES = ['queue', 'topic', 'stream'] as const;
 export const ACTORS = ['human', 'system', 'device', 'group', 'thirdParty', 'agent'] as const;
 export const COMPONENT_GLYPHS = ['module', 'adapter', 'port'] as const;
-export const ARTIFACTS = ['file', 'config', 'secret', 'certificate'] as const;
+export const ARTIFACTS = ['file', 'config', 'secret', 'certificate', 'package', 'schema', 'policy'] as const;
 
 /** The size each kind of drawing is made at: the proportions of the space the app gives it. */
 export const SIZES = {
@@ -78,6 +78,9 @@ export const EMBLEMS: Record<string, string> = {
   config: 'M6 12h28 M6 28h28 M14 7.5v9 M26 23.5v9',
   secret: 'M13 14a7 7 0 1 0 0 14a7 7 0 1 0 0 -14 M20 21h15 M30 21v6 M35 21v4',
   certificate: 'M20 5a10 10 0 1 0 0 20a10 10 0 1 0 0 -20 M14 23l-3 12l9-4l9 4l-3-12 M15.5 15l3.5 3.5l6-7',
+  package: 'M6 13h28v20h-28z M6 13l5-7h18l5 7 M20 6v14 M11 27h8',
+  schema: 'M15 6c-4 0-5 2-5 5v5c0 3-2 4-4 4c2 0 4 1 4 4v5c0 3 1 5 5 5 M25 6c4 0 5 2 5 5v5c0 3 2 4 4 4c-2 0-4 1-4 4v5c0 3-1 5-5 5 M17 15h6 M17 25h6',
+  policy: 'M20 5l13 5v9c0 8-5 13-13 16c-8-3-13-8-13-16v-9z M13.5 20l4.5 4.5l8.5-9',
 };
 
 /** An emblem, centred on (`cx`, `cy`) and `size` across, drawn as a line in `ink`. */
