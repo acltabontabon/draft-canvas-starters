@@ -622,6 +622,58 @@ export const cyberpunk: Pack = {
             tube('M28 38L39 49L59 26', YEL, 5.5, 7)
           );
         }
+        // A courier's crate: hazard tape over the lid, a routing tag, and two arrows for this way up.
+        case 'package':
+          return (
+            neon(k, cut(6, 10, 74, 82, 9), 5, 7) +
+            lit(k, '15,12.5 71,12.5 77.5,19 8.5,19') +
+            shade('8.5,83 77.5,83 71,89.5 15,89.5') +
+            line('M9 38H77', k.L, 3, 0.8) +
+            pad(35, 10.5, 16, 38, YEL) +
+            toneD('M35 22.5L51 10.5V17.5L35 29.5ZM35 36.5L51 24.5V31.5L35 43.5ZM43 48.5L51 42.5V48.5Z', INK, 0.85) +
+            line('M17 60H35M17 70H29', k.T, 3.5) +
+            pad(17, 77, 9, 5, MAG) +
+            tube('M52 80V60M45.5 66.5L52 60L58.5 66.5', CYN, 3.5, 5) +
+            tube('M66 80V60M59.5 66.5L66 60L72.5 66.5', CYN, 3.5, 5)
+          );
+        // A holo of the shape the data has to take: a pair of braces thrown up by a projector, the
+        // fields listed between them.
+        case 'schema':
+          return (
+            tone('31,85 55,85 72,73 14,73', k.L, 0.16) +
+            neon(k, cut(25, 84, 36, 11, 4), 4, 5) +
+            pad(36, 88, 14, 3, CYN) +
+            tube('M30 5H25L18 12V31L10 39L18 47V66L25 73H30', k.L, 5, 7, true) +
+            tube('M56 5H61L68 12V31L76 39L68 47V66L61 73H56', k.L, 5, 7, true) +
+            line('M33 25H53', YEL, 4) +
+            line('M33 39H53', k.T, 4) +
+            line('M33 53H45', MAG, 4)
+          );
+        // A warden's badge with the access list on it: one rule lets through, the next does not.
+        case 'policy':
+          return (
+            neon(k, '20,5 66,5 78,17 78,58 43,93 8,58 8,17', 5, 7) +
+            lit(k, '10.5,18 21,7.5 30,7.5 10.5,27') +
+            shade('75.5,49 75.5,57 43,89.5 43,81.5') +
+            tube('M21 32L27 38L37 26', CYN, 4.5, 6) +
+            line('M46 32H65', k.T, 4) +
+            tube('M23 49L35 61M35 49L23 61', MAG, 4.5, 6) +
+            line('M46 55H59', k.T, 4, 0.75)
+          );
+        // A neural core: a sealed cell of weights, two lamps in and two out, every one wired to
+        // both across.
+        case 'model':
+          return (
+            neon(k, '24,5 62,5 81,50 62,95 24,95 5,50', 5, 7) +
+            lit(k, '25.5,7.5 60.5,7.5 57.5,14.5 28.5,14.5') +
+            shade('28.5,85.5 57.5,85.5 60.5,92.5 25.5,92.5') +
+            line('M29 35H57M29 65H57M29 35L57 65M29 65L57 35', k.L, 3, 0.9) +
+            lamp(29, 35, 5.5, CYN) +
+            lamp(29, 65, 5.5, CYN) +
+            lamp(57, 35, 5.5, MAG) +
+            lamp(57, 65, 5.5, YEL) +
+            toneD(box(1, 46, 5, 8) + box(80, 46, 5, 8), CHR)
+          );
       }
     },
 

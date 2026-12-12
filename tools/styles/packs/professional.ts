@@ -575,6 +575,60 @@ export const professional: Pack = {
             circle(58, 71, 14, chip(k)) +
             circle(58, 71, 5.5, paint(AMBER, k.F, 2.5))
           );
+        // A carton seen front-on: its lid in the accent, taped shut, an address label on its face.
+        case 'package':
+          return (
+            lift(k, 9, 12, 66, 78, 6) +
+            rect(9, 12, 66, 78, 6, paint(k.F)) +
+            path(band(9, 12, 66, 24, 6), paint(k.C)) +
+            path('M48 12H69Q75 12 75 18V36H48Z', dusk(0.2)) +
+            path('M15 17.5H36', glint(2.5, 0.4)) +
+            rect(35, 12, 14, 36, 0, spot) +
+            path('M9 36H35M49 36H75', edge(k, D)) +
+            rect(9, 12, 66, 78, 6, edge(k)) +
+            path('M21 64H41M21 76H33', ink(k, D + 0.5)) +
+            rect(51, 60, 14, 19, 3, edge(k, D))
+          );
+        // A page that says what shape the data takes: a pair of braces round its fields, the key
+        // among them picked out.
+        case 'schema':
+          return (
+            page(k) +
+            path('M34 38Q26 38 26 46V55Q26 62 19 62Q26 62 26 69V78Q26 86 34 86M50 38Q58 38 58 46V55Q58 62 65 62Q58 62 58 69V78Q58 86 50 86', ink(k)) +
+            path('M36 51H48M36 73H45', ink(k, D + 0.5)) +
+            path('M36 62H48', paint('none', AMBER, 5))
+          );
+        // A shield with a plane of the accent set into it, and the verdict on that: allowed.
+        case 'policy': {
+          const shield = 'M42 4L74 14V46Q74 78 42 95Q10 78 10 46V14Z';
+          return (
+            group('translate(5 5)', path(shield, tint(k))) +
+            path(shield, paint(k.F)) +
+            path('M42 15L64 22V46Q64 70 42 83.5Q20 70 20 46V22Z', paint(k.C)) +
+            path('M42 15L64 22V46Q64 70 42 83.5Z', dusk(0.2)) +
+            path('M15.5 43V18L40 10', glint(3, 0.5)) +
+            path(shield, edge(k)) +
+            path('M30 48L39 57L55 38', paint('none', k.F, 12)) +
+            path('M30 48L39 57L55 38', paint('none', AMBER, 6))
+          );
+        }
+        // A small network, standing on its own: two nodes in, two out, each wired to both, and
+        // the answer picked out.
+        case 'model':
+          return (
+            path('M19 22H65M19 74H65M19 22L65 74M19 74L65 22', edge(k, D + 0.5)) +
+            circle(24, 27, 13, tint(k)) +
+            circle(24, 79, 13, tint(k)) +
+            circle(70, 27, 13, tint(k)) +
+            circle(70, 79, 13, tint(k)) +
+            circle(19, 22, 13, body(k)) +
+            circle(19, 74, 13, body(k)) +
+            path(arcHi(19, 22, 8.5) + arcHi(19, 74, 8.5), glint(2.5, 0.5)) +
+            circle(65, 22, 13, chip(k)) +
+            circle(65, 74, 13, chip(k)) +
+            path(crescent(65, 22, 10.5, 1.3) + crescent(65, 74, 10.5, 1.3), dusk(0.2)) +
+            circle(65, 22, 5, paint(AMBER, k.F, 2.5))
+          );
       }
     },
 

@@ -521,6 +521,49 @@ export const matchPoint: Pack = {
             path('M11 7H75', ink(k.L, 8)) +
             rect(18, 74, 50, 21, 6, body(k))
           );
+        // A carton from the pro shop: taped over the lid and down the front, a ball stamped on it.
+        case 'package':
+          return (
+            ground(k, 44, 97, 38, 3) +
+            path('M64 34L80 13V75L64 96Z', body(k)) +
+            path('M64 34L80 13V75L64 96Z', flat(k.L, 0.2)) +
+            path('M6 34L22 13H80L64 34Z', block(k)) +
+            rect(6, 34, 58, 62, 0, body(k)) +
+            path('M27 34L43 13H56L40 34Z', paint(WHITE, k.L, 4.5)) +
+            path('M27 34H40V50L33.5 46L27 50Z', paint(WHITE, k.L, 4.5)) +
+            ball(35, 73, 13)
+          );
+        // The court, chalked out: every line where the rules put it, and the net across the middle.
+        case 'schema':
+          return (
+            rect(7, 4, 72, 92, 5, flat(k.C)) +
+            path('M65 7H76V93H65Z', flat(INK, 0.2)) +
+            path('M19 5V95M67 5V95M19 27H67M19 73H67M43 27V73', ink(WHITE, 4)) +
+            rect(7, 4, 72, 92, 5, ink(k.L, W)) +
+            path('M3 50H83', ink(k.L, 7)) +
+            path('M10 50H76', ink(WHITE, 2.2, 0.9))
+          );
+        // The club's crest: a ball in its chief and a tick under it. Allowed on court.
+        case 'policy':
+          return (
+            path('M8 6H78V44Q78 78 43 96Q8 78 8 44Z', block(k)) +
+            path('M61 9H75V44Q75 74 43 92.5Q61 76 61 44Z', flat(INK, 0.2)) +
+            glint('M17 16V42', 4.5, 0.9) +
+            path('M24 57L37 70L61 43', ink(WHITE, 9)) +
+            ball(43, 25, 10)
+          );
+        // A drill grooved until it plays itself: two who hit, two balls sent, every line of it
+        // drawn in.
+        case 'model':
+          return (
+            path('M20 24H66M20 76H66M20 24L66 76M20 76L66 24', ink(k.L, W)) +
+            circle(20, 24, 15, block(k)) +
+            circle(20, 76, 15, block(k)) +
+            glint('M11 20Q13 13 20 11', 4, 0.85) +
+            glint('M11 72Q13 65 20 63', 4, 0.85) +
+            ball(66, 24, 15) +
+            ball(66, 76, 15)
+          );
       }
     },
 

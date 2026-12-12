@@ -687,6 +687,76 @@ export const highSeas: Pack = {
             path(arc(43, 60, 9, -25, 115), ink(k.T, 4.5, 0.35)) +
             circle(43, 60, 8.5, ink(SAIL, 2.8, 0.8))
           );
+        // A bale of cargo, roped both ways and slung from the hoist: on its way aboard.
+        case 'package':
+          return (
+            path('M19 40L43 13L67 40', ink(k.L, 4.5)) +
+            circle(43, 10, 6.5, paint(BRASS, k.L, 3.5)) +
+            circle(43, 10, 2, flat(k.L)) +
+            path('M15 38H71Q78 38 78 45V89Q78 96 71 96H15Q8 96 8 89V45Q8 38 15 38Z', body(k)) +
+            shade(k, 'M63 40.8H71Q75.2 41 75.2 45V89Q75 93 71 93.2H63Z') +
+            glint('M13 46V86', 3) +
+            path('M43 38V96M8 66H78', ink(k.L, 8)) +
+            path('M43 40V94M10.5 66H75.5', ink(BRASS, 3.5)) +
+            path('M20 54L26 48L32 54L26 60Z', flat(OX)) +
+            path('M53 78H67M53 86H61', ink(k.T, M))
+          );
+        // A star chart: the one pattern every navigator steers by, each star in its place and
+        // joined to the next.
+        case 'schema':
+          return (
+            rect(7, 4, 72, 92, 4, body(k, 5)) +
+            rect(15, 12, 56, 76, 2, paint(NAVY, k.L, 3.5)) +
+            shade(k, 'M60 14H69V86H60Z', 0.3) +
+            path('M26 28L42 22L57 33L52 52L32 62L26 28M32 62L46 78', ink(SAIL, 2.6, 0.85)) +
+            poly(burst(26, 28, 5.5, 2.3, 4), flat(SAIL)) +
+            poly(burst(57, 33, 5.5, 2.3, 4), flat(SAIL)) +
+            poly(burst(52, 52, 5.5, 2.3, 4), flat(SAIL)) +
+            poly(burst(46, 78, 5.5, 2.3, 4), flat(SAIL)) +
+            poly(burst(42, 22, 5.5, 2.3, 4), flat(SAIL)) +
+            poly(burst(32, 62, 9, 3.6, 4), paint(BRASS, k.L, 2.2)) +
+            glint('M11.5 10V90', 2.5)
+          );
+        // The ship's articles, knifed to the mast: what a hand aboard may do, and what he may not.
+        case 'policy':
+          return (
+            rect(8, 26, 70, 70, 4, body(k, 5)) +
+            shade(k, 'M65 29H75.5V93.5H65Z', 0.18) +
+            path('M19 61L24.5 66.5L34 55', ink(SEA, 5)) +
+            path('M43 61H66', ink(k.T, 4)) +
+            path('M20 75L32 87M32 75L20 87', ink(OX, 5)) +
+            path('M43 81H59', ink(k.T, 4)) +
+            group(
+              'translate(41 43) rotate(36)',
+              path('M-4.5 -24H4.5V-5L0 4L-4.5 -5Z', paint(SAIL, k.L, 3.5)) +
+                path('M0 -22V1', ink(k.L, 1.8, 0.5)) +
+                rect(-3.5, -40, 7, 13, 2, paint(OX, k.L, 3.5)) +
+                rect(-11, -28.5, 22, 6, 2.5, paint(BRASS, k.L, 3.5)) +
+                circle(0, -42, 4.5, paint(BRASS, k.L, 3.5)),
+            )
+          );
+        // An astrolabe on its ring: the sky was worked out once and cut into the brass, and now
+        // anyone who holds it up gets an answer.
+        case 'model': {
+          const ticks = Array.from({ length: 12 }, (_, i) => {
+            const a = (i * Math.PI) / 6;
+            return `M${n(43 + 29.5 * Math.cos(a))} ${n(58 + 29.5 * Math.sin(a))}L${n(43 + 34 * Math.cos(a))} ${n(58 + 34 * Math.sin(a))}`;
+          }).join('');
+          return (
+            circle(43, 9, 6, ink(k.L, 4.5)) +
+            path('M43 15V22', ink(k.L, 6)) +
+            circle(43, 58, 37.5, body(k)) +
+            roundShade(k, 43, 58, 31.5, 8) +
+            roundGlint(43, 58, 32, 3) +
+            path(ticks, ink(k.L, 2.6)) +
+            circle(43, 58, 25, ink(BRASS, 3.5)) +
+            path('M31 49H55M31 67H55M31 49L55 67M31 67L55 49', ink(k.L, 3)) +
+            stud(k, 31, 49, 5) +
+            stud(k, 31, 67, 5) +
+            circle(55, 49, 5, paint(OX, k.L, 2.5)) +
+            circle(55, 67, 5, paint(OX, k.L, 2.5))
+          );
+        }
       }
     },
 

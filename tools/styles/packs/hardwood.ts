@@ -501,6 +501,55 @@ export const hardwood: Pack = {
             circle(43, 66, 30, ln(k.L, W)) +
             poly('43,49 47.9,59.3 59.2,60.7 50.9,68.5 53,79.8 43,74.3 33,79.8 35.1,68.5 26.8,60.7 38.1,59.3', paint(WHITE, k.L, 3.5))
           );
+        // A new ball in its carton: the flaps open, the ball sitting up out of the top.
+        case 'package':
+          return (
+            poly('9,46 3,29 21,29 25,46', paint(k.F, k.L, 5)) +
+            poly('77,46 83,29 65,29 61,46', paint(k.F, k.L, 5)) +
+            ball(k, 43, 34, 25) +
+            rect(6, 44, 74, 52, 6, paint(k.F)) +
+            rect(9, 62, 68, 15, 0, paint(k.C)) +
+            shade(k, 'M9 80H77V86Q77 93 70 93H16Q9 93 9 86Z', 0.14) +
+            path('M9 62H77M9 77H77', ln(k.L, 5)) +
+            rect(6, 44, 74, 52, 6, ln(k.L, W))
+          );
+        // The court as the rules lay it out: the centre line and circle, and a key at either end,
+        // every line where the game agrees it goes.
+        case 'schema':
+          return (
+            rect(5, 4, 76, 92, 6, paint(k.F)) +
+            shade(k, 'M8 80H78V93H8Z', 0.14) +
+            path('M5 50H81', ln(k.L, 5)) +
+            circle(43, 50, 12, paint(k.F, k.L, 5)) +
+            rect(30, 4, 26, 20, 0, paint(k.C, k.L, 5)) +
+            rect(30, 76, 26, 20, 0, paint(k.C, k.L, 5)) +
+            rect(5, 4, 76, 92, 6, ln(k.L, W))
+          );
+        // The rulebook, a ribbon in it: what the game lets you do, ticked on the cover.
+        case 'policy':
+          return (
+            poly('54,86 54,99 60.5,93 67,99 67,86', paint(TEAL, k.L, 4.5)) +
+            rect(12, 74, 66, 20, 6, paint(WHITE, k.L, W)) +
+            rect(8, 5, 70, 80, 7, paint(k.C)) +
+            path('M8 12Q8 5 15 5H24V85H15Q8 85 8 78Z', fo(k.T, 0.22)) +
+            shade(k, 'M27 70H75V75Q75 82 68 82H27Z', 0.2) +
+            path('M32 14H52', lo(WHITE, 5, 0.75)) +
+            path('M24 5V85', ln(k.L, 5)) +
+            rect(8, 5, 70, 80, 7, ln(k.L, W)) +
+            path('M36 46L46.5 56.5L66 32', ln(WHITE, 9))
+          );
+        // A passing drill run until it runs itself: two who pass, two balls caught, every pass
+        // drawn in.
+        case 'model':
+          return (
+            path('M20 24H66M20 76H66M20 24L66 76M20 76L66 24', ln(k.L, W)) +
+            circle(20, 24, 15, body(k, k.C, 5)) +
+            circle(20, 76, 15, body(k, k.C, 5)) +
+            glint(20, 24, 15) +
+            glint(20, 76, 15) +
+            ball(k, 66, 24, 15) +
+            ball(k, 66, 76, 15)
+          );
       }
     },
 

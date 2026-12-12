@@ -721,6 +721,71 @@ export const weeb: Pack = {
               rect(41, 1, 22, 31, 7, body(k)) + cel(k, 'M55 3H61V30H55Z', 0.28) + rect(35, 29, 34, 15, 3, paint(k.C, k.L, 4.5)) + rect(36, 41, 32, 4.5, 0, flat(VERMILION)),
             )
           );
+        // A parcel wrapped in a carrying cloth and knotted at the top, petals printed on it: the
+        // way something is brought to somebody.
+        case 'package':
+          return (
+            path('M43 33Q27 4 10 10Q16 31 43 33Z', paint(k.C, k.L, 4.5)) +
+            path('M43 33Q59 4 76 10Q70 31 43 33Z', paint(k.C, k.L, 4.5)) +
+            cel(k, 'M43 33Q62 14 76 10Q70 31 43 33Z', 0.25) +
+            path('M12 42Q43 28 74 42Q84 68 74 92Q43 100 12 92Q2 68 12 42Z', body(k)) +
+            cel(k, 'M60 38.5Q68 39 72 43.5Q81 68 72 90Q66 93 57 94.5Q70 68 60 38.5Z') +
+            path('M36 40Q26 60 21 86M50 40Q58 56 61 72', ink(k.L, M, 0.55)) +
+            path(petal(30, 62, 7, 24), flat(SAKURA)) +
+            path(petal(47, 78, 6, -30), flat(SAKURA)) +
+            path(petal(53, 52, 5, 70), flat(SAKURA)) +
+            hi('M13.5 52Q10 68 14 82', 3) +
+            rect(34, 26, 18, 14, 5, paint(k.C, k.L, 4.5))
+          );
+        // The helper mecha's blueprint: white line on a coloured sheet, measured down one side and
+        // along the foot. Build to it and the same machine comes out every time.
+        case 'schema':
+          return (
+            rect(11, 8, 70, 90, 2, flat(k.L, 0.35)) +
+            rect(5, 3, 70, 90, 2, flat(k.C)) +
+            path('M19 5V91M33 5V91M47 5V91M61 5V91M7 17H73M7 31H73M7 45H73M7 59H73M7 73H73', ink(WHITE, 1.3, 0.28)) +
+            rect(5, 3, 70, 90, 2, ink(k.L, 5)) +
+            path('M40 21V13M34 13H46', ink(WHITE, 3)) +
+            rect(27, 21, 26, 20, 5, ink(WHITE, 3.2)) +
+            path('M33 31H47', ink(WHITE, 4)) +
+            rect(23, 46, 34, 27, 4, ink(WHITE, 3.2)) +
+            circle(40, 59.5, 6, ink(WHITE, 3)) +
+            path('M12 83H68M12 79.5V86.5M68 79.5V86.5M67 13V73M63.5 13H70.5M63.5 73H70.5', ink(WHITE, 2, 0.9))
+          );
+        // A level-crossing gate: the crossed boards, the two red lamps and the striped arm. Up, you
+        // go through; down, you wait.
+        case 'policy':
+          return (
+            rect(37, 14, 12, 80, 2, body(k, 5)) +
+            cel(k, 'M44 17H46.5V91.5H44Z', 0.3) +
+            group('rotate(32 43 18)', rect(9, 12.5, 68, 11, 2.5, paint(SUN, k.L, 4))) +
+            group('rotate(-32 43 18)', rect(9, 12.5, 68, 11, 2.5, paint(SUN, k.L, 4))) +
+            path('M24 47H62', ink(k.L, 6)) +
+            circle(23, 47, 10, paint(VERMILION, k.L, 4.5)) +
+            circle(63, 47, 10, paint(k.C, k.L, 4.5)) +
+            hi('M17.5 44Q18.5 41 22 40.5', 2.5) +
+            rect(4, 66, 78, 12, 3, flat(SUN)) +
+            path('M16 66H28L20 78H8ZM40 66H52L44 78H32ZM64 66H76L68 78H56Z', flat(k.L)) +
+            rect(4, 66, 78, 12, 3, ink(k.L, 4.5)) +
+            rect(29, 90, 28, 8, 2, paint(k.C, k.L, 4.5))
+          );
+        // A virtual pet in its egg, on a key ring: somebody raised it, and now it answers whoever
+        // presses the buttons.
+        case 'model':
+          return (
+            circle(43, 8, 5.5, ink(k.L, 4)) +
+            path('M43 97Q11 97 11 60Q11 17 43 14Q75 17 75 60Q75 97 43 97Z', body(k)) +
+            cel(k, 'M54 16.5Q72 24 72.2 60Q72 92 43 94.2Q62 86 62 58Q62 32 54 16.5Z') +
+            rect(24, 32, 38, 31, 6, paint(GLASS, k.L, 4.5)) +
+            path('M33 58V50Q33 41 43 41Q53 41 53 50V58Z', flat(k.L)) +
+            circle(39, 50, 2.4, flat(WHITE)) +
+            circle(47, 50, 2.4, flat(WHITE)) +
+            hi('M29 38H40', 2.5, 0.9) +
+            circle(28, 76, 5.5, paint(VERMILION, k.L, 3.5)) +
+            circle(43, 81, 5.5, paint(SUN, k.L, 3.5)) +
+            circle(58, 76, 5.5, paint(k.C, k.L, 3.5)) +
+            hi('M17.5 50Q19 32 31 23', 3)
+          );
       }
     },
 

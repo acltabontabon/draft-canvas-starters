@@ -643,6 +643,62 @@ export const highFantasy: Pack = {
             path(starD(56, 68, 9.5), paint(GOLD)) +
             hi('M45.5 63Q49 56 57 55.5', 2, 0.6)
           );
+        // A parcel for the courier: wrapped, corded both ways and tied in a bow, the knot sealed in
+        // red wax.
+        case 'package':
+          return (
+            path('M43 25Q26 2 18 10Q12 20 43 25Q74 20 68 10Q60 2 43 25Z', body(k, 4.5)) +
+            path('M8 26Q43 20 78 26V90Q43 97 8 90Z', body(k, 5.5)) +
+            sh(k, 'M63 26.5Q70 25 75.5 28V88Q70 89.5 63 90.5Z') +
+            sh(k, 'M10.5 80Q43 86 75.5 80V88Q43 94.5 10.5 88Z', 0.14) +
+            hi('M13 31V84', 2.5) +
+            path('M43 23V94M8 58Q43 53 78 58', line(k, 4)) +
+            circle(43, 56, 13, paint(VERM, k.L, 3)) +
+            path(starD(43, 56, 8), paint(GOLD)) +
+            hi('M33.5 52Q36 45.5 43.5 45', 2, 0.6)
+          );
+        // A standing stone with the shape of things cut into it and gilded: two braces, and the
+        // one jewel they are cut to hold.
+        case 'schema':
+          return (
+            path('M8 96V34Q8 4 43 4Q78 4 78 34V96Z', body(k, 5.5)) +
+            sh(k, 'M50 7Q75.5 10 75.5 34V93.5H63V34Q63 16 50 7Z') +
+            hi('M12.5 90V35Q12.5 14 31 9', 2.5) +
+            path('M36 27Q27 27 27 35V47Q27 55 19 55Q27 55 27 63V75Q27 83 36 83M50 27Q59 27 59 35V47Q59 55 67 55Q59 55 59 63V75Q59 83 50 83', paint('none', GOLD_D, 8.5)) +
+            path('M36 27Q27 27 27 35V47Q27 55 19 55Q27 55 27 63V75Q27 83 36 83M50 27Q59 27 59 35V47Q59 55 67 55Q59 55 59 63V75Q59 83 50 83', paint('none', GOLD, 5)) +
+            glint('M26 36V46M58 36V46', 1.8) +
+            gem(43, 55, 6.5, 8, paint(VERM, k.T, 2))
+          );
+        // A warden's shield: a lapis chief set with stars, and on the field, in gold leaf, what
+        // may pass.
+        case 'policy':
+          return (
+            path('M8 5H78V46Q78 80 43 97Q8 80 8 46Z', body(k, 5.5)) +
+            path('M10.5 7.5H75.5V28H10.5Z', paint(LAPIS)) +
+            sh(k, 'M64 7.5H75.5V46Q75 77 43 94Q64 78 64 46Z') +
+            path('M9 28H77', line(k, 3.5)) +
+            stars([25, 17.5, 6], [43, 17.5, 6], [61, 17.5, 6]) +
+            hi('M13 33V50Q14 62 20 69', 2.5) +
+            path('M26 55L38 68L61 40', paint('none', GOLD_D, 9.5)) +
+            path('M26 55L38 68L61 40', paint('none', GOLD, 6)) +
+            glint('M27 53L38 65', 1.8) +
+            path('M8 5H78V46Q78 80 43 97Q8 80 8 46Z', line(k, 5.5))
+          );
+        // An enchanted hand mirror: ask, and it answers. In its glass, four gilt stars, each
+        // bound to two.
+        case 'model':
+          return (
+            path('M37 68H49V91Q49 97 43 97Q37 97 37 91Z', body(k, 5)) +
+            path('M37 79H49', paint('none', GOLD, 4)) +
+            circle(43, 38, 34.5, body(k, 5.5)) +
+            sh(k, 'M67.4 13.6A34.5 34.5 0 0 1 18.6 62.4A40 40 0 0 0 67.4 13.6Z') +
+            circle(43, 38, 26, paint(LAPIS, GOLD_D, 6)) +
+            circle(43, 38, 26, paint('none', GOLD, 3.5)) +
+            path('M32 30L54 27M32 30L56 47M33 50L54 27M33 50L56 47', o(paint('none', VELLUM, 2), 0.75)) +
+            stars([32, 30, 6], [33, 50, 6], [54, 27, 6], [56, 47, 6]) +
+            hi('M22.5 34Q25 21 38 17.5', 2.5, 0.55) +
+            gem(43, 4.5, 4.5, 4.5, paint(VERM, k.T, 1.5))
+          );
       }
     },
 

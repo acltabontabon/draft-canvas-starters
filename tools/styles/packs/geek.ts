@@ -847,6 +847,70 @@ export const geek: Pack = {
             px(GOLD, [55, 55, 12, 12]) +
             pxa(WHITE, 0.9, [51, 50, 5, 5])
           );
+        case 'package':
+          // A parcel off the mail-order shelf: a lid, a strip of amber tape, a label and a
+          // pair of chevrons for this way up.
+          return (
+            solid(k, [[10, 34, 66, 58]]) +
+            solid(k, [[6, 16, 74, 16]]) +
+            lamp(AMBER, [[37, 16, 12, 30]], 'none') +
+            pxa(INK, 0.35, [37, 32, 12, 3], [46, 16, 3, 30]) +
+            px(k.F, [40, 46, 3, 3], [46, 46, 3, 3]) +
+            pxa(k.T, 0.9, [18, 62, 18, 5], [18, 72, 12, 5]) +
+            px(k.C, [54, 56, 6, 4], [50, 60, 6, 4], [58, 60, 6, 4], [46, 64, 6, 4], [62, 64, 6, 4]) +
+            px(k.C, [54, 69, 6, 4], [50, 73, 6, 4], [58, 73, 6, 4], [46, 77, 6, 4], [62, 77, 6, 4])
+          );
+        case 'schema':
+          // A punched card, one corner clipped: the layout every record has to fit, a pair of
+          // braces printed on it over the rows of holes.
+          return (
+            solid(k, [
+              [22, 8, 54, 84],
+              [16, 14, 6, 78],
+              [10, 20, 6, 72],
+            ]) +
+            px(k.T, [28, 19, 7, 5], [23, 24, 5, 12], [18, 36, 5, 6], [23, 42, 5, 12], [28, 54, 7, 5]) +
+            px(k.T, [53, 19, 7, 5], [60, 24, 5, 12], [65, 36, 5, 6], [60, 42, 5, 12], [53, 54, 7, 5]) +
+            px(k.C, [37, 29, 14, 4]) +
+            lamp(AMBER, [[37, 41, 10, 4]], 'none') +
+            px(INK, [20, 66, 5, 7], [29, 66, 5, 7], [47, 66, 5, 7], [56, 66, 5, 7], [29, 78, 5, 7], [38, 78, 5, 7], [56, 78, 5, 7], [65, 78, 5, 7]) +
+            pxa(k.L, 0.55, [38, 66, 5, 7], [65, 66, 5, 7], [20, 78, 5, 7], [47, 78, 5, 7])
+          );
+        case 'policy':
+          // A pixel shield with a dark screen let into it, and on the screen the answer: an amber tick.
+          return (
+            solid(k, [
+              [10, 8, 66, 48],
+              [16, 56, 54, 12],
+              [24, 68, 38, 12],
+              [34, 80, 18, 12],
+            ]) +
+            px(INK, [19, 17, 48, 35]) +
+            lamp(AMBER, [
+              [22, 29, 7, 7],
+              [29, 36, 7, 7],
+              [36, 43, 7, 7],
+              [43, 36, 7, 7],
+              [50, 29, 7, 7],
+              [57, 22, 7, 7],
+            ], 'first') +
+            px(k.C, [41, 62, 4, 4])
+          );
+        case 'model':
+          // A cartridge: what was trained is burned in, so you slot it in and it runs. A little
+          // net of lamps on its label, gold fingers at its foot.
+          return (
+            solid(k, [
+              [10, 8, 66, 72],
+              [18, 80, 50, 14],
+            ]) +
+            pxa(INK, 0.35, [20, 14, 46, 3], [20, 20, 46, 3]) +
+            screen(k, [20, 30, 46, 40]) +
+            px(k.C, [32, 40, 22, 3], [32, 58, 22, 3], [41, 40, 4, 21]) +
+            lamp(CYAN, [[25, 37, 8, 8], [25, 55, 8, 8]], 'none') +
+            lamp(AMBER, [[53, 37, 8, 8], [53, 55, 8, 8]], 'none') +
+            px(AMBER, [23, 85, 5, 9], [32, 85, 5, 9], [41, 85, 5, 9], [50, 85, 5, 9], [59, 85, 5, 9])
+          );
       }
     },
 
