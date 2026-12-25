@@ -123,26 +123,58 @@ export const hardwood: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      // A white card: an end band in the accent down its left, and the corner of a court arc
-      // swept across its top right. Nothing else.
-      const arc = path('M292 6Q292 56 342 56', ln(k.C, 6));
-      // An API is that card with a socket bitten out of its band and a teal jack in it. The
-      // bottom-right corner is left bare, where the app writes "API".
-      if (kind === 'api') {
-        return (
-          path('M3 46Q23 46 23 66Q23 86 3 86Z', paint(TEAL, INK, 5)) +
-          path('M17 3H331Q345 3 345 17V115Q345 129 331 129H17Q3 129 3 115V95Q32 95 32 66Q32 37 3 37V17Q3 3 17 3Z', paint(k.F)) +
-          path('M17 3H40V129H17Q3 129 3 115V95Q32 95 32 66Q32 37 3 37V17Q3 3 17 3Z', paint(k.C)) +
-          arc +
-          path('M17 3H331Q345 3 345 17V115Q345 129 331 129H17Q3 129 3 115V95Q32 95 32 66Q32 37 3 37V17Q3 3 17 3Z', ln(k.L, W))
-        );
-      }
-      return rect(3, 3, 342, 126, 14, paint(k.F)) + path('M17 3H30V129H17Q3 129 3 115V17Q3 3 17 3Z', paint(k.C)) + arc + rect(3, 3, 342, 126, 14, ln(k.L, W));
-    },
+    // A white card: an end band in the accent down its left, and the corner of a court arc swept
+    // across its top right. Nothing else.
+    serviceCard: (k) =>
+      rect(3, 3, 342, 126, 14, paint(k.F)) +
+      path('M17 3H30V129H17Q3 129 3 115V17Q3 3 17 3Z', paint(k.C)) +
+      path('M292 6Q292 56 342 56', ln(k.C, 6)) +
+      rect(3, 3, 342, 126, 14, ln(k.L, W)),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // The box office: one window, somebody always behind it, and you ask there.
+        case 'api':
+          return (
+            rect(10, 22, 116, 78, 10, paint(k.F)) +
+            shade(k, 'M98 25H123V90Q123 97 116 97H98Z') +
+            rect(10, 22, 116, 78, 10, ln(k.L, W)) +
+            path('M36 76V54Q36 32 68 32Q100 32 100 54V76Z', paint(INK)) +
+            path('M46 76Q46 63 60 61H76Q90 63 90 76Z', paint(TEAL)) +
+            circle(68, 51, 10.5, paint(WHITE)) +
+            path('M57 49Q58 40 68 40Q78 40 79 49H88', paint(ORANGE, ORANGE, 2.5)) +
+            rect(22, 74, 92, 14, 5, body(k, k.C)) +
+            ball(k, 68, 17, 14)
+          );
+        // The big screen hung over centre court: the whole house is looking at it.
+        case 'web-app':
+          return (
+            path('M42 2V16M94 2V16', ln(k.L, W)) +
+            poly('30,15 5,25 5,66 30,75', body(k, k.C)) +
+            poly('106,15 131,25 131,66 106,75', paint(k.C)) +
+            shade(k, 'M106 15L131 25V66L106 75Z', 0.3) +
+            poly('106,15 131,25 131,66 106,75', ln(k.L, W)) +
+            rect(28, 13, 80, 64, 5, body(k, INK)) +
+            path('M37 63Q46 34 66 27', ln(TEAL, 6)) +
+            ball(k, 78, 38, 18) +
+            path('M54 66H98', ln(WHITE, 6)) +
+            rect(38, 83, 60, 17, 8, body(k)) +
+            path('M52 91.500H62M74 91.500H84', ln(k.C, 6))
+          );
+        // The ticket in your pocket: it comes with you, and it gets you in anywhere.
+        case 'mobile-app': {
+          const ticket = 'M47 3H89Q96 3 96 10V60A8.500 8.500 0 0 0 96 77V94Q96 101 89 101H47Q40 101 40 94V77A8.500 8.500 0 0 0 40 60V10Q40 3 47 3Z';
+          return (
+            path(ticket, paint(k.F)) +
+            path('M47 3H89Q96 3 96 10V60Q88 61 87.500 68.500H48.500Q48 61 40 60V10Q40 3 47 3Z', paint(k.C)) +
+            shade(k, 'M84 6H88Q93 6 93 11V57Q85.500 60 84.500 68.500H78Q84 40 84 6Z', 0.2) +
+            path(ticket, ln(k.L, W)) +
+            path('M55 68.500H60M66 68.500H71M77 68.500H82', ln(k.L, 4)) +
+            ball(k, 68, 34, 18) +
+            path('M52 79V91M60 79V91M75 79V91M84 79V91', ln(k.L, 5)) +
+            path('M67.500 79V91', ln(k.L, 3))
+          );
+        }
         // A high-top on the run: the one doing the legwork.
         case 'worker':
           return (
@@ -217,6 +249,76 @@ export const hardwood: Pack = {
             poly('64,30 92,30 87,43 69,43', paint(k.L, k.L, 3)) +
             circle(52, 65, 10, body(k, k.F, 5))
           );
+        // The T-shirt cannon: one squeeze, one shirt in the crowd, and it is done.
+        case 'function':
+          return (
+            path('M46 79L56 98', ln(k.L, 17)) +
+            path('M46 79L56 98', ln(k.F, 6)) +
+            group(
+              'rotate(-35 44 70)',
+              rect(-4, 54, 26, 32, 8, body(k)) +
+                rect(18, 57, 66, 26, 4, paint(k.C)) +
+                path('M18 73H84V83H22Q18 83 18 79Z', fo(k.T, 0.2)) +
+                path('M26 63.500H52', lo(WHITE, 5, 0.75)) +
+                rect(18, 57, 66, 26, 4, ln(k.L, W)) +
+                rect(78, 52, 13, 36, 4, body(k)),
+            ) +
+            group(
+              'translate(106 24) rotate(18)',
+              path('M-10 -20Q0 -10 10 -20L27 -10L19 6L13 3V21H-13V3L-19 6L-27 -10Z', paint(ORANGE, INK, 5)) + path('M4 -13Q8 -15 10 -17L24 -9L18.500 2.500L10.500 -1V18.500H3Z', fo(k.T, 0.2)),
+            ) +
+            path('M92 60L103 66M66 13L73 23', ln(k.L, 5.5))
+          );
+        // The shooting machine: it takes every ball that comes through the net and feeds the next
+        // one out, for as long as anybody is in the gym.
+        case 'server':
+          return (
+            path('M42 88V95M88 88V95', ln(k.L, 8)) +
+            circle(42, 95, 6.500, paint(k.L)) +
+            circle(88, 95, 6.500, paint(k.L)) +
+            poly('12,4 118,4 86,50 44,50', paint(WHITE)) +
+            path('M30 6L52 48M48 6L60 48M65 6V48M82 6L70 48M100 6L78 48M22 19H108M33 34H97', ln(k.L, 3.5)) +
+            poly('12,4 118,4 86,50 44,50', ln(k.L, W)) +
+            rect(30, 48, 70, 41, 8, paint(k.C)) +
+            shade(k, 'M33 74H97V81Q97 86 92 86H38Q33 86 33 81Z', 0.22) +
+            path('M41 57H58', lo(WHITE, 5, 0.75)) +
+            rect(30, 48, 70, 41, 8, ln(k.L, W)) +
+            circle(47, 73, 5.500, paint(WHITE)) +
+            path('M74 64H104L118 78', ln(k.L, 15)) +
+            path('M76 64H103L114 75', ln(k.F, 4.5)) +
+            ball(k, 114, 86, 14)
+          );
+        // The blimp over the clouds: the one that sees every arena at once.
+        case 'internet':
+          return (
+            poly('30,28 4,8 8,40', body(k, k.C)) +
+            poly('30,42 6,66 32,58', body(k, k.C)) +
+            path('M12 37Q38 6 78 6Q122 8 130 37Q122 66 78 68Q38 68 12 37Z', paint(k.F)) +
+            path('M56 9Q48 37 56 65.500L80 68Q72 37 80 6Z', paint(k.C)) +
+            shade(k, 'M22 48Q62 62 128 42Q118 66 78 68Q44 67 22 48Z') +
+            path('M88 17Q104 19 113 28', lo(WHITE, 5, 0.8)) +
+            path('M12 37Q38 6 78 6Q122 8 130 37Q122 66 78 68Q38 68 12 37Z', ln(k.L, W)) +
+            rect(74, 68, 30, 13, 5, body(k, TEAL, 5)) +
+            path('M16 100A12 12 0 0 1 17 76A15 15 0 0 1 45 71A15 15 0 0 1 70 80A10.500 10.500 0 0 1 70 100Z', body(k, WHITE)) +
+            path('M94 100A8 8 0 0 1 95 85A11 11 0 0 1 115 82A9.500 9.500 0 0 1 123 100Z', body(k, WHITE, 5))
+          );
+        // The block: whatever comes at the rim meets a hand.
+        case 'firewall': {
+          const fingers = 'M66 26L72 56M82 14L84 54M99 17L96 54M114 31L106 58';
+          return (
+            path('M62 71L45 62', ln(k.L, 20)) +
+            path(fingers, ln(k.L, 19)) +
+            path('M62 60Q62 48 74 48H104Q116 48 114 62L108 82Q106 88 100 88H80Q74 88 71 84L62 74Z', body(k)) +
+            path(fingers, ln(k.F, 7.500)) +
+            path('M64 72L45 62', ln(k.F, 8.500)) +
+            path('M72 58H106L104 74H76Z', paint(k.F)) +
+            shade(k, 'M98 52Q113 50 111 62L105.500 81Q104 85 100 85H86Q96 74 98 52Z') +
+            path('M78 70Q88 64 100 68', ln(k.L, 4)) +
+            rect(72, 86, 38, 15, 4, body(k, k.C)) +
+            ball(k, 28, 34, 25) +
+            path('M8 72L18 66M26 82L31 72M52 6L46 13', ln(k.L, 5.5))
+          );
+        }
       }
     },
 

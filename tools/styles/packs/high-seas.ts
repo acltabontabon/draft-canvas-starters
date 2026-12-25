@@ -207,35 +207,74 @@ export const highSeas: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      // A painted signboard in a bevelled frame, a brass stud in each corner and a rule between them.
-      if (kind === 'generic')
-        return (
-          board(k) +
-          path('M34 24H314M34 108H314M24 34V98M324 34V98', ink(k.C, 3)) +
-          poly('24,57 31,66 24,75 17,66', flat(OX)) +
-          poly('324,57 331,66 324,75 317,66', flat(OX)) +
-          stud(k, 24, 24) +
-          stud(k, 324, 24) +
-          stud(k, 24, 108) +
-          stud(k, 324, 108)
-        );
-      // An API is the same board with an iron mooring ring on its left edge, something to tie up
-      // to. Its rule stops short of the bottom-right corner, where the app writes "API".
-      return (
-        board(k) +
-        path('M34 24H314M34 108H292M24 34V40M24 94V98M324 34V88', ink(k.C, 3)) +
-        stud(k, 24, 24) +
-        stud(k, 324, 24) +
-        stud(k, 24, 108) +
-        rect(19, 44, 14, 14, 4, flat(k.L)) +
-        circle(26, 72, 13, ink(k.L, 6.5)) +
-        glint(arc(26, 72, 13, 190, 260), 2.6)
-      );
-    },
+    // A painted signboard in a bevelled frame, a brass stud in each corner and a rule between them.
+    serviceCard: (k) =>
+      board(k) +
+      path('M34 24H314M34 108H314M24 34V98M324 34V98', ink(k.C, 3)) +
+      poly('24,57 31,66 24,75 17,66', flat(OX)) +
+      poly('324,57 331,66 324,75 317,66', flat(OX)) +
+      stud(k, 24, 24) +
+      stud(k, 324, 24) +
+      stud(k, 24, 108) +
+      stud(k, 324, 108),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // A pair of bitts on the quay, a line made fast round them: whoever comes alongside ties
+        // up here, and always the same way.
+        case 'api':
+          return (
+            rect(4, 78, 128, 16, 3, paint(k.C, k.L, 5)) +
+            shade(k, 'M76 78H132V94H60Z', 0.24) +
+            path('M40 79V93M96 79V93', ink(k.L, 3)) +
+            rect(32, 26, 22, 54, 2, body(k)) +
+            rect(82, 26, 22, 54, 2, body(k)) +
+            shade(k, 'M44 26H54V80H44ZM94 26H104V80H94Z', 0.26) +
+            path('M31 66Q43 72 55 62L81 46Q93 38 105 44', ink(k.L, 13)) +
+            path('M31 44Q43 38 55 48L81 64Q93 72 105 66', ink(k.L, 13)) +
+            path('M31 66Q43 72 55 62L81 46Q93 38 105 44', ink(BRASS, 7)) +
+            path('M31 44Q43 38 55 48L81 64Q93 72 105 66', ink(BRASS, 7)) +
+            path('M105 66Q122 70 119 86Q117 97 129 99', ink(k.L, 11)) +
+            path('M105 66Q122 70 119 86Q117 97 129 99', ink(BRASS, 5.5)) +
+            rect(26, 9, 34, 18, 8, body(k)) +
+            rect(76, 9, 34, 18, 8, body(k)) +
+            shade(k, 'M46 9H52Q60 9 60 18Q60 27 52 27H42ZM96 9H102Q110 9 110 18Q110 27 102 27H92Z', 0.26) +
+            glint('M34 15H44M84 15H94', 3.2)
+          );
+        // The great cabin's window, and the sea going by in it.
+        case 'web-app':
+          return (
+            path('M12 92V40Q12 6 68 6Q124 6 124 40V92Z', body(k)) +
+            shade(k, 'M96 9Q124 16 124 40V92H112V42Q112 20 96 9Z', 0.26) +
+            path('M24 84V42Q24 18 68 18Q112 18 112 42V84Z', paint('#dcebe6', k.L, 4)) +
+            path('M24 62H112V84H24Z', flat(SEA)) +
+            path(waves(28, 72, 10, 5, 8), ink(SAIL, 3, 0.85)) +
+            path('M67 60V28Q86 40 83 60ZM62 60V38Q53 46 53 60Z', paint(SAIL, k.L, 3.5)) +
+            path('M50 62H88L81 73H57Z', paint(OX, k.L, 3.5)) +
+            path('M41 21V84M95 21V84', ink(k.L, 5)) +
+            path('M24 52H41M95 52H112', ink(k.L, 4)) +
+            glint('M20 80V42Q20 22 44 16', 3) +
+            rect(4, 89, 128, 12, 4, paint(k.C, k.L, 5)) +
+            shade(k, 'M76 89H132V101H66Z', 0.22) +
+            stud(k, 18, 95, 3.6) +
+            stud(k, 118, 95, 3.6)
+          );
+        // A sextant: the instrument that goes on deck in your hand, and says where you are.
+        case 'mobile-app':
+          return (
+            path('M68 14L42 78M68 14L94 78M52 52H84', ink(k.L, 12)) +
+            path('M68 14L42 78M68 14L94 78M52 52H84', ink(BRASS, 5.5)) +
+            path('M36 76Q68 96 100 76L104 88Q68 111 32 88Z', body(k, 5)) +
+            shade(k, 'M72 90Q88 87 100 76L104 88Q88 100 66 101Z', 0.24) +
+            path('M46 86L43.5 91M57 90L55.5 95.5M68 91V97M79 90L80.5 95.5M90 86L92.5 91', ink(k.L, 2.8)) +
+            path('M68 14L79 88', ink(k.L, 9)) +
+            path('M68 14L79 88', ink(k.C, 3.5)) +
+            circle(79, 90, 6, paint(OX, k.L, 3)) +
+            rect(74, 33, 28, 13, 3, paint(k.C, k.L, 4.5)) +
+            rect(96, 30, 7, 19, 2, paint(k.F, k.L, 4)) +
+            circle(68, 13, 9.5, paint(k.F, k.L, 5)) +
+            circle(68, 13, 3, flat(k.L))
+          );
         // A rowing boat: three hands at the oars, doing the work. A pennant at the stern.
         case 'worker':
           return (
@@ -337,6 +376,81 @@ export const highSeas: Pack = {
             rect(42, 78, 40, 23, 3, paint(SAIL, k.L, 4)) +
             path('M42 78L62 91L82 78', ink(k.L, 3)) +
             circle(62, 91, 5.5, flat(OX))
+          );
+        // The ship's bell: one pull on the rope, one stroke of it, and it hangs still again.
+        case 'function':
+          return (
+            path('M22 98V12H92', ink(k.L, 13)) +
+            path('M22 98V12H92', ink(k.C, 6)) +
+            path('M24 40L48 14', ink(k.L, 6)) +
+            path('M76 14V24', ink(k.L, 6)) +
+            path('M44 78Q56 70 56 48Q56 24 76 24Q96 24 96 48Q96 70 108 78Q108 85 101 85H51Q44 85 44 78Z', paint(BRASS, k.L, W)) +
+            shade(k, 'M80 25Q96 27 96 48Q96 70 108 78Q108 85 101 85H80Q90 60 80 25Z', 0.3) +
+            glint('M64 34Q62 40 62 50Q62 62 58 69', 3.6) +
+            path('M52 72H100', ink(k.L, 3)) +
+            circle(76, 88, 7, paint(k.F, k.L, 4.5)) +
+            path('M76 94V101', ink(k.L, 4.5)) +
+            path('M116 48Q123 58 121 70M126 40Q136 55 132 74M36 52Q31 60 33 70', ink(OX, 4))
+          );
+        // The capstan: round it goes all watch long, and whatever needs hauling, it hauls.
+        case 'server':
+          return (
+            ground(k, 68, 100, 56) +
+            path('M94 62Q112 60 127 68', ink(k.L, 11)) +
+            path('M94 62Q112 60 127 68', ink(BRASS, 5.5)) +
+            path('M12 40L48 20M124 40L88 20', ink(k.L, 11)) +
+            path('M12 40L48 20M124 40L88 20', ink(k.C, 4.5)) +
+            path('M48 30L40 84H96L88 30Z', body(k)) +
+            shade(k, 'M72 30H88L96 84H76Z', 0.26) +
+            path('M58 32L54 82M78 32L82 82', ink(k.L, 3)) +
+            path('M44 56H92M43 65H93', ink(k.L, 12)) +
+            path('M44 56H92M43 65H93', ink(BRASS, 5.5)) +
+            path('M13 20H123', ink(k.L, 12)) +
+            path('M13 20H123', ink(k.C, 5)) +
+            rect(38, 8, 60, 24, 7, body(k)) +
+            shade(k, 'M74 8H91Q98 8 98 15V25Q98 32 91 32H64Z', 0.26) +
+            glint('M46 14H66', 3.4) +
+            rect(28, 83, 80, 15, 5, body(k)) +
+            shade(k, 'M72 83H103Q108 83 108 88V93Q108 98 103 98H62Z', 0.26) +
+            stud(k, 40, 90.5, 3.8) +
+            stud(k, 96, 90.5, 3.8)
+          );
+        // The captain's globe on its stand: all the sea there is, and everybody on it.
+        case 'internet':
+          return (
+            ground(k, 68, 101, 36) +
+            path('M68 82V94', ink(k.L, 10)) +
+            path('M44 101Q46 90 68 90Q90 90 92 101Z', paint(k.C, k.L, 4.5)) +
+            path(arc(68, 45, 41, -62, 118), ink(k.L, 11)) +
+            path(arc(68, 45, 41, -62, 118), ink(BRASS, 5.5)) +
+            circle(68, 45, 34, paint(SEA, k.L, W)) +
+            path('M46 21Q58 12 70 17Q74 26 64 30Q66 40 56 44Q48 52 40 46Q34 34 46 21Z', flat(k.F)) +
+            path('M80 34Q92 28 99 40Q100 54 90 64Q80 64 80 54Q72 46 80 34Z', flat(k.F)) +
+            path('M52 60Q60 56 66 62Q66 72 60 74Q52 70 52 60Z', flat(k.F)) +
+            path('M35 41Q68 52 101 41M35 54Q68 66 100 54', ink(SAIL, 2.4, 0.55)) +
+            path('M80 13Q102 22 102 45Q102 66 82 76Q94 60 92 42Q91 24 80 13Z', flat(k.T, 0.24)) +
+            glint(arc(68, 45, 27, 190, 250), 3.4) +
+            circle(68, 45, 34, ink(k.L, W)) +
+            circle(87.5, 8, 5, paint(BRASS, k.L, 3)) +
+            circle(48.5, 82, 5, paint(BRASS, k.L, 3))
+          );
+        // The harbour battery: a gun run out over a stone wall, its match burning. Come in by the
+        // channel, or not at all.
+        case 'firewall':
+          return (
+            path('M34 54Q20 52 22 40Q24 32 36 32L122 18V46L44 58Z', paint(k.T, k.L, 5)) +
+            path('M38 37L112 25', ink(k.C, 4)) +
+            path('M112 15L126 13V51L112 49Z', paint(k.L, k.L, 4)) +
+            path('M62 28L66 55M86 24L89 51', ink(BRASS, 5)) +
+            circle(20, 42, 6.5, paint(k.L, k.L, 2)) +
+            path('M44 32Q42 22 34 20', ink(k.L, 3.5)) +
+            poly(burst(30, 14, 13, 5.5, 8), flat(OX)) +
+            poly(burst(30, 14, 7, 3, 8), flat(BRASS)) +
+            path('M4 99V50H26V62H46V50H50V62H102V50H132V99Z', body(k)) +
+            shade(k, 'M108 50H132V99H92Z', 0.24) +
+            path('M4 74H132M30 62V74M66 62V74M100 62V74M18 74V87M48 74V87M84 74V87M116 74V87M4 87H132M32 87V99M66 87V99M100 87V99', ink(k.L, 3)) +
+            shade(k, 'M48 74H84V87H48Z', 0.16) +
+            glint('M9 55H21', 3.2)
           );
       }
     },

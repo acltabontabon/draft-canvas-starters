@@ -27,7 +27,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ACCENTS, ACTORS, ARTIFACTS, COMPONENT_GLYPHS, DATABASES, QUEUES, SERVICE_CARDS, SERVICE_GLYPHS, SIZES, type Kit, type Pack } from './kit';
+import { ACCENTS, ACTORS, ARTIFACTS, COMPONENT_GLYPHS, DATABASES, FRAMES, QUEUES, SERVICE_GLYPHS, SIZES, type Kit, type Pack } from './kit';
 
 const APP = process.cwd();
 if (!existsSync(join(APP, 'src', 'import', 'svgArt', 'index.ts'))) {
@@ -95,13 +95,13 @@ function drawn(pack: Pack): Map<string, string> {
   const out = new Map<string, string>();
   const draw = pack.draw;
   if (!draw) return out;
-  for (const kind of SERVICE_CARDS) out.set(`service:${kind}`, svg(SIZES.serviceCard, draw.serviceCard(kit, kind)));
-  for (const kind of SERVICE_GLYPHS) out.set(`service:${kind}`, svg(SIZES.serviceGlyph, draw.serviceGlyph(kit, kind)));
-  for (const kind of DATABASES) out.set(`database:${kind}`, svg(SIZES.database, draw.database(kit, kind)));
-  for (const kind of QUEUES) out.set(`queue:${kind}`, svg(SIZES.queue, draw.queue(kit, kind)));
-  // A device is tall and narrow where the other actors are wide: it is framed on itself, so it is
-  // drawn as large as they are.
-  for (const kind of ACTORS) out.set(`actor:${kind}`, kind === 'device' ? svg([46, SIZES.actor[1]], draw.actor(kit, kind), 37) : svg(SIZES.actor, draw.actor(kit, kind)));
+  // A phone, a server and an actor's device stand in a narrower place, and are framed for it.
+  const put = (key: string, size: readonly [number, number], body: string) => out.set(key, svg([FRAMES[key]?.[1] ?? size[0], size[1]], body, FRAMES[key]?.[0]));
+  put('service:generic', SIZES.serviceCard, draw.serviceCard(kit));
+  for (const kind of SERVICE_GLYPHS) put(`service:${kind}`, SIZES.serviceGlyph, draw.serviceGlyph(kit, kind));
+  for (const kind of DATABASES) put(`database:${kind}`, SIZES.database, draw.database(kit, kind));
+  for (const kind of QUEUES) put(`queue:${kind}`, SIZES.queue, draw.queue(kit, kind));
+  for (const kind of ACTORS) put(`actor:${kind}`, SIZES.actor, draw.actor(kit, kind));
   out.set('component:generic', svg(SIZES.componentCard, draw.componentCard(kit)));
   for (const kind of COMPONENT_GLYPHS) out.set(`component:${kind}`, svg(SIZES.componentGlyph, draw.componentGlyph(kit, kind)));
   for (const kind of ARTIFACTS) out.set(`artifact:${kind}`, svg(SIZES.artifact, draw.artifact(kit, kind)));
@@ -168,7 +168,8 @@ function sample(style: unknown) {
   return { ...titled('sample', nodes, edges), style };
 }
 
-/** Every kind of shape a drawing can stand for, in rows by type. */
+/** Every kind of shape a drawing can stand for, in rows by type: a type with more kinds than this goes on to a second row. */
+const ACROSS = 8;
 function sheet(style: unknown) {
   const nodes: unknown[] = [];
   let y = 0;
@@ -176,8 +177,8 @@ function sheet(style: unknown) {
     const kinds = (STYLE_KINDS[type] as string[]).filter((kind) => artSlotOf(type, kind) !== null);
     const row = kinds.length > 0 ? kinds : artSlotOf(type, undefined) !== null ? [undefined] : [];
     if (row.length === 0) continue;
-    row.forEach((kind, index) => nodes.push(node(`${type}-${kind ?? 'any'}`, { type, kind, text: kind ?? 'or' }, index * 200, y)));
-    y += 150;
+    row.forEach((kind, index) => nodes.push(node(`${type}-${kind ?? 'any'}`, { type, kind, text: kind ?? 'or' }, (index % ACROSS) * 200, y + Math.floor(index / ACROSS) * 150)));
+    y += Math.ceil(row.length / ACROSS) * 150;
   }
   return { ...titled('sheet', nodes), style };
 }

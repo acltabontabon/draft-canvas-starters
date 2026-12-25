@@ -225,6 +225,10 @@ const personBoxes = (cx: number, top: number, head: number, wide: number, bottom
   [cx - head / 2, top, head, head + 24],
 ];
 
+/** Blocks `c` across, read off a drawing in characters: a `#` for each one that is there. */
+const bits = (rows: readonly string[], x: number, y: number, c: number): Box[] =>
+  rows.flatMap((row, j) => [...row].flatMap((ch, i): Box[] => (ch === '#' ? [[x + i * c, y + j * c, c, c]] : [])));
+
 /** The long tray every queue is drawn in, its ends stepped, with a dark channel down its middle. */
 const tray = (k: Kit): string =>
   solid(
@@ -326,33 +330,69 @@ export const geek: Pack = {
   },
   backdrop: { tile: TILE, draw: () => tube() },
   draw: {
-    serviceCard: (k, kind) => {
-      // A terminal window with a hard pixel shadow: a ruled title bar with three lit buttons, the
-      // rest a flat dark field for the name and whatever is written under it.
-      const window =
-        px(k.L, [0, 0, 348, 132]) +
-        px(k.F, [6, 24, 336, 102]) +
-        pxa(k.C, 0.8, [0, 0, 348, 3], [0, 3, 3, 129]) +
-        pxa(INK, 0.4, [345, 3, 3, 129], [3, 129, 342, 3]) +
-        pxa(INK, 0.4, [64, 7, 272, 2], [64, 11, 272, 2], [64, 15, 272, 2], [64, 19, 272, 2]) +
-        px(INK, [9, 6, 13, 13], [26, 6, 13, 13], [43, 6, 13, 13]) +
-        px(AMBER, [11, 8, 9, 9]) +
-        px(MAG, [28, 8, 9, 9]) +
-        px(CYAN, [45, 8, 9, 9]) +
-        pxa(WHITE, 0.85, [12, 9, 3, 3], [29, 9, 3, 3], [46, 9, 3, 3]) +
-        pxa(INK, 0.5, [338, 24, 4, 102], [6, 122, 332, 4]) +
-        pxa(k.L, 0.25, [6, 24, 3, 98]);
-      switch (kind) {
-        case 'api':
-          // The same window with a three-pin socket let into its left edge, for callers to plug into.
-          return window + px(k.L, [0, 40, 22, 6], [16, 40, 6, 54], [0, 88, 22, 6]) + px(INK, [0, 46, 16, 42]) + px(k.C, [2, 50, 10, 8], [2, 74, 10, 8]) + lamp(AMBER, [[2, 62, 10, 8]], 'none');
-        default:
-          return window;
-      }
-    },
+    // A terminal window with a hard pixel shadow: a ruled title bar with three lit buttons, the
+    // rest a flat dark field for the name and whatever is written under it.
+    serviceCard: (k) =>
+      px(k.L, [0, 0, 348, 132]) +
+      px(k.F, [6, 24, 336, 102]) +
+      pxa(k.C, 0.8, [0, 0, 348, 3], [0, 3, 3, 129]) +
+      pxa(INK, 0.4, [345, 3, 3, 129], [3, 129, 342, 3]) +
+      pxa(INK, 0.4, [64, 7, 272, 2], [64, 11, 272, 2], [64, 15, 272, 2], [64, 19, 272, 2]) +
+      px(INK, [9, 6, 13, 13], [26, 6, 13, 13], [43, 6, 13, 13]) +
+      px(AMBER, [11, 8, 9, 9]) +
+      px(MAG, [28, 8, 9, 9]) +
+      px(CYAN, [45, 8, 9, 9]) +
+      pxa(WHITE, 0.85, [12, 9, 3, 3], [29, 9, 3, 3], [46, 9, 3, 3]) +
+      pxa(INK, 0.5, [338, 24, 4, 102], [6, 122, 332, 4]) +
+      pxa(k.L, 0.25, [6, 24, 3, 98]),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        case 'api':
+          // A patch panel: two rows of sockets, one cord run between two of them and another
+          // hanging ready. Whoever has a lead can have a line.
+          return (
+            solid(k, [[10, 8, 116, 48]]) +
+            px(INK, ...[0, 1].flatMap((row) => [0, 1, 2, 3, 4].map((col): Box => [18 + col * 22, 14 + row * 21, 12, 13]))) +
+            pxa(k.C, 0.7, ...[0, 1].flatMap((row) => [0, 1, 2, 3, 4].map((col): Box => [18 + col * 22, 14 + row * 21, 12, 3]))) +
+            grown(AMBER, 3, 0.2, [21, 42, 6, 44], [27, 86, 60, 8], [87, 42, 6, 44]) +
+            px(AMBER, [18, 36, 12, 14], [84, 36, 12, 14], [21, 50, 6, 36], [27, 86, 60, 6], [87, 50, 6, 36], [24, 83, 6, 6], [84, 83, 6, 6]) +
+            pxa(WHITE, 0.7, [18, 36, 12, 3], [84, 36, 12, 3]) +
+            grown(CYAN, 3, 0.2, [106, 36, 12, 14], [109, 50, 6, 28], [106, 78, 12, 16]) +
+            px(CYAN, [106, 36, 12, 14], [109, 50, 6, 26], [106, 76, 12, 16], [110, 92, 4, 8]) +
+            pxa(WHITE, 0.8, [106, 36, 12, 3], [106, 76, 3, 12])
+          );
+        case 'web-app': {
+          // Somebody's home page, in its window and still under construction, the pointer over it.
+          const pointer = bits(['#.....', '##....', '###...', '####..', '#####.', '######', '####..', '#.##..', '...##.'], 90, 58, 4);
+          return (
+            solid(k, [[8, 6, 120, 88]]) +
+            px(INK, [14, 12, 9, 9], [27, 12, 9, 9], [44, 12, 78, 9]) +
+            px(AMBER, [16, 14, 5, 5]) +
+            px(MAG, [29, 14, 5, 5]) +
+            px(k.C, [48, 15, 34, 3]) +
+            pxa(k.T, 0.94, [14, 28, 108, 60]) +
+            px(INK, [22, 34, 48, 7]) +
+            pxa(INK, 0.55, [22, 46, 74, 4]) +
+            px(AMBER, [14, 56, 108, 16]) +
+            px(INK, ...[0, 1, 2, 3, 4, 5].flatMap((i): Box[] => [[22 + i * 18, 56, 8, 4], [18 + i * 18, 60, 8, 4], [14 + i * 18, 64, 8, 4], [10 + i * 18 < 14 ? 14 : 10 + i * 18, 68, 10 + i * 18 < 14 ? 4 : 8, 4]])) +
+            pxa(INK, 0.55, [22, 78, 52, 4]) +
+            grown(INK, 4, 1, ...pointer) +
+            px(WHITE, ...pointer)
+          );
+        }
+        case 'mobile-app':
+          // A brick of a phone with its aerial up, and a game of snake going on its screen.
+          return (
+            px(k.L, [48, 6, 10, 18]) +
+            pxa(k.C, 0.75, [48, 6, 3, 18]) +
+            lamp(AMBER, [[46, 0, 14, 8]], 'none') +
+            solid(k, [[44, 22, 48, 76]]) +
+            screen(k, [51, 30, 34, 27]) +
+            px(k.C, [55, 48, 12, 4], [63, 40, 4, 8], [63, 36, 12, 4]) +
+            px(MAG, [77, 36, 4, 4]) +
+            px(k.T, ...[0, 1, 2].flatMap((row) => [0, 1, 2].map((col): Box => [51 + col * 13, 67 + row * 10, 8, 6])))
+          );
         case 'worker':
           // A desktop computer: a prompt on the screen and a row of blocks filling up as it works.
           return (
@@ -462,6 +502,77 @@ export const geek: Pack = {
             pxa(INK, 0.55, [60, 44, 16, 5], [60, 53, 16, 5]) +
             px(MAG, [64, 84, 8, 5])
           );
+        case 'function':
+          // The fn key: press it, and the one thing it does is done.
+          return (
+            ground(k, 10, 101, 116) +
+            solid(k, [
+              [24, 6, 88, 88],
+              [18, 12, 100, 78],
+            ], { tone: 0.2 }) +
+            chip(k.L, [[30, 12, 76, 60]], 4) +
+            pxa(k.F, 0.45, [34, 16, 68, 52]) +
+            px(k.T, ...bits(['.##......', '#........', '###..###.', '#....#..#', '#....#..#', '#....#..#'], 38, 23, 7)) +
+            lamp(AMBER, [[90, 80, 14, 6]], 'none')
+          );
+        case 'server':
+          // A rack of three, its lamps going all night.
+          return (
+            ground(k, 10, 101, 116) +
+            px(k.L, [24, 90, 14, 10], [98, 90, 14, 10]) +
+            solid(k, [[18, 6, 100, 84]]) +
+            [12, 38, 64]
+              .map(
+                (y, i) =>
+                  px(INK, [25, y, 86, 20]) +
+                  pxa(k.C, 0.7, [25, y, 86, 3]) +
+                  px(k.L, [61, y + 7, 9, 9], [74, y + 7, 9, 9], [87, y + 7, 9, 9]) +
+                  px(k.C, [100, y + 7, 5, 9]) +
+                  (i === 1 ? lamp(AMBER, [[31, y + 7, 8, 8]], 'none') : px(k.C, [31, y + 7, 8, 8])) +
+                  px(i === 2 ? MAG : CYAN, [44, y + 7, 8, 8]),
+              )
+              .join('')
+          );
+        case 'internet':
+          // The cloud, with somebody else's computers in it: a row of lamps, and three lines down.
+          return (
+            px(k.L, [34, 80, 6, 18], [65, 80, 6, 18], [96, 80, 6, 18]) +
+            lamp(CYAN, [
+              [30, 94, 14, 8],
+              [61, 94, 14, 8],
+              [92, 94, 14, 8],
+            ], 'none') +
+            solid(k, [
+              [48, 6, 26, 6],
+              [42, 12, 38, 8],
+              [36, 20, 50, 14],
+              [92, 20, 16, 6],
+              [86, 26, 28, 10],
+              [20, 32, 16, 6],
+              [14, 38, 104, 8],
+              [8, 46, 118, 26],
+              [14, 72, 106, 8],
+            ]) +
+            px(INK, [22, 50, 92, 16]) +
+            pxa(k.C, 0.6, [22, 50, 92, 3]) +
+            lamp(AMBER, [[28, 56, 8, 7]], 'none') +
+            px(k.C, [42, 56, 8, 7], [56, 56, 8, 7], [84, 56, 8, 7]) +
+            pxa(k.L, 0.5, [70, 56, 8, 7]) +
+            px(MAG, [98, 56, 8, 7])
+          );
+        case 'firewall': {
+          // A brick wall, and it is on fire.
+          const flame = ['....#....', '....##...', '.#..##...', '.##.###.#', '.######.#', '#########', '#########', '.#######.'];
+          const low = ['..#...', '..##..', '#.##.#', '######', '######'];
+          return (
+            grown(AMBER, 5, 0.2, ...bits(flame, 45, 4, 5), ...bits(low, 12, 24, 5), ...bits(low, 94, 24, 5)) +
+            px(AMBER, ...bits(flame, 45, 4, 5), ...bits(low, 12, 24, 5), ...bits(low, 94, 24, 5)) +
+            px(WHITE, [65, 24, 5, 5], [60, 29, 15, 15], [22, 39, 10, 8], [104, 39, 10, 8]) +
+            solid(k, [[8, 46, 120, 50]]) +
+            pxa(INK, 0.75, [8, 61, 120, 4], [8, 78, 120, 4], ...[34, 64, 94].map((x): Box => [x, 46, 4, 15]), ...[19, 49, 79, 109].map((x): Box => [x, 65, 4, 13]), ...[34, 64, 94].map((x): Box => [x, 82, 4, 14])) +
+            pxa(k.C, 0.5, [53, 65, 26, 13], [98, 82, 30, 14])
+          );
+        }
       }
     },
 

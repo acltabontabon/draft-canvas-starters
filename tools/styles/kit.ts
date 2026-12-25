@@ -27,8 +27,7 @@ export interface Kit {
 }
 
 /** Every key a drawing can stand for: a file `art/<type>--<kind>.svg`, or `art/ellipse.svg`. */
-export const SERVICE_CARDS = ['generic', 'api'] as const;
-export const SERVICE_GLYPHS = ['worker', 'external', 'scheduler', 'gateway', 'load-balancer', 'proxy'] as const;
+export const SERVICE_GLYPHS = ['api', 'web-app', 'mobile-app', 'worker', 'function', 'server', 'scheduler', 'external', 'internet', 'gateway', 'load-balancer', 'proxy', 'firewall'] as const;
 export const DATABASES = ['generic', 'sql', 'nosql', 'cache', 'file-system', 'object-storage', 'search-index', 'table'] as const;
 export const QUEUES = ['queue', 'topic', 'stream'] as const;
 export const ACTORS = ['human', 'system', 'device', 'group', 'thirdParty', 'agent'] as const;
@@ -49,6 +48,17 @@ export const SIZES = {
 } as const;
 
 /**
+ * Kinds whose place in the app is narrower than the rest of their type's, as `[left edge, width]`.
+ * Each is drawn about the same middle as the others and framed on itself, so it stands as tall as
+ * they do: framed like them, it would be shrunk until their width fitted into its own place.
+ */
+export const FRAMES: Readonly<Record<string, readonly [left: number, width: number]>> = {
+  'actor:device': [37, 46],
+  'service:mobile-app': [33, 70],
+  'service:server': [8, 120],
+};
+
+/**
  * What tells one kind from another, whatever world the pack is set in: a small line drawing in a
  * 40 by 40 box. A cache is a bolt in a barrel on the high seas and in a jam jar in the cute pack.
  */
@@ -63,6 +73,13 @@ export const EMBLEMS: Record<string, string> = {
   'search-index': 'M17 6a11 11 0 1 0 0 22a11 11 0 1 0 0 -22 M25 25l9 9',
   table: 'M7 11h4 M16 11h17 M7 20h4 M16 20h17 M7 29h4 M16 29h17',
   // Services.
+  api: 'M14 7h20v26h-20z M14 13h-6 M14 20h-6 M14 27h-6 M20 14h8 M20 20h8 M20 26h5',
+  'web-app': 'M5 8h30v24h-30z M5 15h30 M18 19l10 4l-4 2l-2 4z',
+  'mobile-app': 'M12 5h16v30h-16z M17 9h6 M16 16h8 M16 21h8 M16 27h4',
+  function: 'M13 8c5 0 6 2 8 7l6 17 M20 18l-8 14',
+  server: 'M7 7h26v8h-26z M7 16h26v8h-26z M7 25h26v8h-26z M12 11h1 M12 20h1 M12 29h1',
+  internet: 'M12 31a7 7 0 0 1 -1 -14a9 9 0 0 1 17 -3a8.5 8.5 0 0 1 1 17z',
+  firewall: 'M6 9h28v22h-28z M6 16h28 M6 24h28 M16 9v7 M25 16v8 M14 16v8 M20 24v7',
   worker: 'M20 13.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0 -13 M20 5v5 M20 30v5 M5 20h5 M30 20h5 M9.4 9.4l3.5 3.5 M27.1 27.1l3.5 3.5 M30.6 9.4l-3.5 3.5 M12.9 27.1l-3.5 3.5',
   external: 'M18 9h-10v23h23v-10 M23 7h10v10 M33 7l-14 14',
   scheduler: 'M20 6a14 14 0 1 0 0 28a14 14 0 1 0 0 -28 M20 12v8l6 4',
@@ -171,7 +188,7 @@ export interface Pack {
   style: Record<string, unknown>;
   /** The drawings, as SVG markup for each kind. Absent: the pack keeps the app's own drawings. */
   draw?: {
-    serviceCard(k: Kit, kind: (typeof SERVICE_CARDS)[number]): string;
+    serviceCard(k: Kit): string;
     serviceGlyph(k: Kit, kind: (typeof SERVICE_GLYPHS)[number]): string;
     database(k: Kit, kind: (typeof DATABASES)[number]): string;
     queue(k: Kit, kind: (typeof QUEUES)[number]): string;

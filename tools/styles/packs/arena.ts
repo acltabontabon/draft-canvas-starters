@@ -213,24 +213,10 @@ export const arena: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      // A name plaque with pointed ends: a bevelled frame, a second line inside it, a gold crest
-      // with a spark at the top and a gold tooth at the bottom, and studs on its shoulders.
+    // A name plaque with pointed ends: a bevelled frame, a second line inside it, a gold crest
+    // with a spark at the top and a gold tooth at the bottom, and studs on its shoulders.
+    serviceCard: (k) => {
       const crest = solid(P('150,1 198,1 189,10 174,18 159,10'), 3, GOLD) + gem(174, 8, 6, 5, CYAN, { table: false }) + solid(P('160,131 188,131 174,119'), 3, GOLD);
-      // An API is that plaque squared off on the right, with a glowing gem set in its left point:
-      // the socket others plug into. Its inner line stops short of the bottom-right corner, where
-      // the app writes "API".
-      if (kind === 'api') {
-        return (
-          plate(k, P('26,3 320,3 345,28 345,129 26,129 3,66'), 9) +
-          path('M290 114H35L20 66L35 18H313L330 35V86', lineOp(k.C, 2.5, 0.8)) +
-          crest +
-          stud(332.5, 15.5, 6) +
-          stud(46, 7.5, 5) +
-          stud(46, 124.5, 5) +
-          gem(23, 66, 14, 24, CYAN, { glow: true, rich: true })
-        );
-      }
       const p = P('26,3 322,3 345,66 322,129 26,129 3,66');
       return (
         plate(k, p, 9) +
@@ -247,6 +233,62 @@ export const arena: Pack = {
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // The shop: a striped awning over a counter with the stock laid out on it. Whoever comes
+        // asks for a thing by name, and is handed it.
+        case 'api':
+          return (
+            path('M24 40H112V74H24Z', paint(ENAMEL)) +
+            rod('M20 34V74M116 34V74', k.L, 7) +
+            gem(44, 60, 10, 12, RUBY, { rich: true }) +
+            gem(68, 56, 12, 16, CYAN, { glow: true, rich: true }) +
+            solid(oct(83, 50, 20, 20, 6), 3, GOLD) +
+            plate(k, box(6, 72, 124, 30), 5) +
+            path('M16 87H52M84 87H120', lineOp(k.C, 3, 0.8)) +
+            stud(68, 87, 8) +
+            [0, 1, 2, 3, 4, 5]
+              .map((i) => {
+                const [a, b, c, d] = [16 + i * 17.34, 16 + (i + 1) * 17.34, 2 + (i + 1) * 22, 2 + i * 22];
+                return poly(S([[a, 5], [b, 5], [c, 34], [(c + d) / 2, 46], [d, 34]]), paint(i % 2 ? k.F : k.L, ENAMEL, 1.5));
+              })
+              .join('') +
+            poly('16,5 120,5 123.5,13 12.5,13', fillOp(HI, 0.4)) +
+            path('M2 34L13 46L24 34L35 46L46 34L57 46L68 34L79 46L90 34L101 46L112 34L123 46L134 34', line(k.L, 3)) +
+            solid(P('12,1 124,1 126,8 10,8'), 2.5, k.L)
+          );
+        // The match as the crowd sees it: the lane in a gilt frame, two champions' health along
+        // the foot, and the map in its corner.
+        case 'web-app':
+          return (
+            solid(P('46,88 90,88 100,103 36,103'), 3.5, k.L) +
+            plate(k, oct(3, 5, 130, 84, 12), 6) +
+            poly('12,80 42,80 124,14 92,14', fillOp(CYAN, 0.2)) +
+            path('M42 80L124 14M12 80L92 14', lineOp(CYAN, 2, 0.45)) +
+            gem(47, 50, 11, 15, CYAN, { glow: true, rich: true }) +
+            gem(88, 32, 10, 14, RUBY, { glow: true, rich: true }) +
+            path('M18 75H66', line(ENAMEL, 9)) +
+            path('M18 75H52', line(EMERALD, 5)) +
+            plate(k, box(92, 54, 34, 28), 3.5, k.L, ENAMEL) +
+            path('M98 76L120 60', line(k.C, 3)) +
+            poly(S(dia(101, 63, 3.5, 3.5)), paint(CYAN)) +
+            poly(S(dia(117, 73, 3.5, 3.5)), paint(RUBY)) +
+            solid(P('48,1 88,1 80,14 56,14'), 3, GOLD) +
+            stud(68, 7, 4)
+          );
+        // A champion's bracer, the four abilities lit on it: what is worn into every lane.
+        case 'mobile-app':
+          return (
+            plate(k, P('45,3 91,3 102,19 93,101 43,101 34,19'), 6) +
+            poly('45,3 91,3 95,9 41,9', fillOp(HI, 0.35)) +
+            poly(S(oct(47, 21, 42, 44, 6)), paint(ENAMEL, k.L, 3.5)) +
+            gem(58.5, 33, 7, 8, CYAN, { table: false }) +
+            gem(77.5, 33, 7, 8, RUBY, { table: false }) +
+            gem(58.5, 53, 7, 8, EMERALD, { table: false }) +
+            gem(77.5, 53, 7, 8, GOLD, { table: false }) +
+            solid(P('38,72 98,72 97,81 39,81'), 2.5, GOLD) +
+            solid(P('40,87 96,87 95,95 41,95'), 2.5, GOLD) +
+            stud(68, 12, 5) +
+            stud(68, 76.5, 4)
+          );
         // The forge: an anvil, a hammer coming down on it and the spark it strikes.
         case 'worker':
           return (
@@ -326,6 +368,69 @@ export const arena: Pack = {
             path('M41 72L28 85L41 98M95 72L108 85L95 98', line(k.C, 5)) +
             stud(18, 36, 4.5) +
             stud(118, 36, 4.5)
+          );
+        // A skillshot: a bolt of magic just let go from its rune. Cast, on its way, and gone.
+        case 'function':
+          return (
+            poly('30,98 10,78 78,14 104,44', fillOp(CYAN, 0.16)) +
+            poly('28,90 18,80 84,22 98,40', fillOp(CYAN, 0.34)) +
+            path('M8 52L42 24M62 98L96 72', lineOp(CYAN, 4.5, 0.55)) +
+            path('M24 38L40 25M80 84L96 72', lineOp(WHITE, 2, 0.5)) +
+            plate(k, oct(4, 62, 40, 40, 11), 6) +
+            gem(24, 82, 8, 10, CYAN, { table: false }) +
+            poly('134,1 119,60 86,62 72,48 75,16', fillOp(CYAN, 0.28)) +
+            poly('130,5 114,54 90,56 78,44 81,20', paint(CYAN, SH, 1.5)) +
+            poly('130,5 81,20 78,44 96,38', fillOp(WHITE, 0.55)) +
+            poly('130,5 114,54 90,56 96,38', fillOp(SH, 0.34)) +
+            poly('130,5 104,24 96,38 110,32', fillOp(WHITE, 0.6)) +
+            star(60, 14, 7) +
+            star(118, 76, 6)
+          );
+        // A turret: planted, never off its post, the crystal over it always lit.
+        case 'server':
+          return (
+            plate(k, P('30,102 36,85 100,85 106,102'), 4.5) +
+            plate(k, P('45,87 50,44 86,44 91,87'), 5) +
+            poly('68,49 81,49 85,82 68,82', fillOp(SH, 0.28)) +
+            plate(k, P('36,47 28,24 40,24 40,32 54,32 54,24 82,24 82,32 96,32 96,24 108,24 100,47'), 4) +
+            path('M40 37H96', lineOp(k.C, 3.5, 0.9)) +
+            path('M62 54h12v22h-12z', fillOp(CYAN, 0.3)) +
+            path('M64.5 57h7v16h-7z', paint(CYAN)) +
+            gem(68, 14, 11, 14, CYAN, { glow: true, rich: true }) +
+            stud(44, 93.5, 4) +
+            stud(92, 93.5, 4)
+          );
+        // The world outside the arena, standing up out of the clouds.
+        case 'internet': {
+          const bank = '3,90 14,78 27,78 34,66 50,62 62,70 70,76 82,70 96,70 106,79 121,79 133,90 125,102 11,102';
+          return (
+            poly('46,1 90,1 114,22 120,50 108,80 28,80 16,50 22,22', fillOp(CYAN, 0.16)) +
+            plate(k, P('50,5 86,5 107,23 113,48 103,73 82,88 54,88 33,73 23,48 29,23'), 5) +
+            poly('44,21 62,12 75,20 66,33 70,46 54,57 41,48 34,34', paint(EMERALD)) +
+            poly('44,21 62,12 75,20 66,33 34,34', fillOp(HI, 0.32)) +
+            poly('84,34 98,28 107,48 99,68 82,66 76,52', paint(EMERALD)) +
+            poly('98,28 107,48 99,68 82,66 92,48', fillOp(SH, 0.3)) +
+            poly('86,5 107,23 113,48 103,73 82,88 94,62 94,30', fillOp(SH, 0.22)) +
+            star(118, 14, 9, GOLD_HI) +
+            star(14, 34, 6, GOLD_HI) +
+            poly(bank, paint('#e6eef8', ENAMEL, 5)) +
+            poly('3,90 14,78 27,78 34,66 50,62 62,70 70,76 82,70 96,70 106,79 121,79 133,90 118,86 100,88 88,80 74,86 58,80 42,82 30,90 14,88', paint(WHITE)) +
+            poly('3,90 14,88 30,90 42,94 133,90 125,102 11,102', fillOp('#5c7796', 0.5))
+          );
+        }
+        // A rampart on fire from end to end: nothing comes over it.
+        case 'firewall':
+          return (
+            poly('4,60 10,34 20,46 27,14 42,36 50,20 58,34 68,0 82,30 90,16 98,38 110,12 117,40 127,30 132,60', fillOp(RUBY, 0.35)) +
+            poly('8,60 13,42 22,52 29,24 42,46 51,30 59,44 68,10 80,40 89,28 97,48 109,24 115,48 124,42 128,60', paint('#ff7a2f')) +
+            poly('22,60 30,40 42,56 51,42 60,54 68,26 78,52 88,42 97,58 108,38 114,60', paint(GOLD)) +
+            poly('60,60 68,40 76,60', paint(GOLD_HI)) +
+            poly('28,60 31,50 36,60', paint(GOLD_HI)) +
+            poly('103,60 107,49 111,60', paint(GOLD_HI)) +
+            plate(k, P('4,102 4,52 20,52 20,62 36,62 36,52 52,52 52,62 84,62 84,52 100,52 100,62 116,62 116,52 132,52 132,102'), 4) +
+            path('M9 76H127M9 89H127M34 66V76M68 66V76M102 66V76M20 76V89M51 76V89M85 76V89M116 76V89M34 89V98M68 89V98M102 89V98', lineOp(k.L, 2.5, 0.75)) +
+            path('M51 76H85V89H51Z', fillOp(HI, 0.14)) +
+            path('M102 89H128V98H102ZM9 76H20V89H9Z', fillOp(SH, 0.35))
           );
       }
     },

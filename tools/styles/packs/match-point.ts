@@ -121,21 +121,59 @@ export const matchPoint: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      // A club board: a white field under a band of net tape, a ball resting on the tape.
-      if (kind === 'generic') return board(k) + ball(318, 15, 10);
-      // An API is the same board with a round notch bitten out of its left edge: where others
-      // hook on. Its bottom right is left clear, where the app writes "API".
-      return (
-        board(k) +
-        path('M0 46H4A20 20 0 0 1 4 86H0Z', flat(k.K)) +
-        path('M4 46A20 20 0 0 1 4 86', ink(k.L, W)) +
-        circle(5, 66, 7, flat(k.C))
-      );
-    },
+    // A club board: a white field under a band of net tape, a ball resting on the tape.
+    serviceCard: (k) => board(k) + ball(318, 15, 10),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // The hatch of the club kiosk, its awning out: ask for something, and it is handed over.
+        case 'api':
+          return (
+            rect(14, 26, 108, 75, 5, body(k)) +
+            shade(k, 'M104 29H119V98H98Z') +
+            rect(28, 36, 80, 38, 0, flat(INK)) +
+            path('M76 51H94L91 73H79Z', flat(WHITE)) +
+            path('M85 51L90 41', ink(CLAY, 4)) +
+            ball(49, 62, 11) +
+            rect(20, 72, 96, 13, 5, block(k, M)) +
+            path('M18 4H118L132 34Q132 45 120.500 45Q110 45 110 34Q110 45 99 45Q89 45 89 34Q89 45 78.500 45Q68 45 68 34Q68 45 57.500 45Q47 45 47 34Q47 45 37 45Q26 45 26 34Q26 45 15.500 45Q4 45 4 34Z', flat(WHITE)) +
+            path('M18 4H34.700L26 34Q26 45 15.500 45Q4 45 4 34ZM51.300 4H68V34Q68 45 57.500 45Q47 45 47 34ZM84.700 4H101.300L110 34Q110 45 99 45Q89 45 89 34Z', flat(k.C)) +
+            path('M18 4H118L132 34Q132 45 120.500 45Q110 45 110 34Q110 45 99 45Q89 45 89 34Q89 45 78.500 45Q68 45 68 34Q68 45 57.500 45Q47 45 47 34Q47 45 37 45Q26 45 26 34Q26 45 15.500 45Q4 45 4 34Z', ink(k.L, W))
+          );
+        // The big screen over the grass bank: everybody without a seat watches it here.
+        case 'web-app':
+          return (
+            path('M34 58V88M102 58V88', ink(k.L, 8)) +
+            rect(10, 4, 116, 62, 7, paint(INK, k.L, W)) +
+            path('M22 56L42 26H94L114 56Z', paint(k.C, WHITE, 3.5)) +
+            path('M32 41H104M68 26V56', ink(WHITE, 3.5)) +
+            path('M30 22Q50 6 82 17', ink(BALL, 4)) +
+            ball(90, 20, 9) +
+            path('M3 101Q4 78 68 76Q132 78 133 101Z', block(k)) +
+            [
+              [26, 82, CLAY],
+              [54, 76, WHITE],
+              [83, 77, k.F],
+              [111, 83, CLAY],
+            ]
+              .map(([x, y, cap]) => circle(Number(x), Number(y), 9, paint(String(cap), k.L, M)))
+              .join('') +
+            path('M13 101Q14 91 26 91Q38 91 39 101ZM41 101Q42 85 54 85Q66 85 67 101ZM70 101Q71 86 83 86Q95 86 96 101ZM98 101Q99 92 111 92Q123 92 124 101Z', flat(k.L))
+          );
+        // The player's pass, on its lanyard: it goes round your neck and wherever you go.
+        case 'mobile-app':
+          return (
+            path('M46 3L66 31M90 3L70 31', ink(k.L, 13)) +
+            path('M46 3L66 31M90 3L70 31', ink(CLAY, 6)) +
+            rect(39, 34, 58, 67, 9, flat(k.F)) +
+            path(band(39, 34, 58, 18, 9), flat(k.C)) +
+            shade(k, 'M88 52H94V91Q94 98 87 98H49Q43 98 42 92H78Q88 92 88 82Z') +
+            rect(39, 34, 58, 67, 9, ink(k.L, W)) +
+            rect(59, 27, 18, 14, 4, paint(k.L, k.L, 2)) +
+            path('M51 87Q51 74 63 74Q75 74 75 87Z', flat(k.L)) +
+            circle(63, 65, 7.500, flat(k.L)) +
+            ball(82, 81, 9)
+          );
         // A ball machine: a hopper on a wheeled box, its barrel up, one ball just fired.
         case 'worker':
           return (
@@ -215,6 +253,62 @@ export const matchPoint: Pack = {
             path('M52 47Q52 32 68 32Q84 32 84 47Z', paint(CLAY, k.L, 4)) +
             path('M83 46H94', ink(k.L, W)) +
             ball(68, 16, 13)
+          );
+        // The coin toss: one flick of the thumb, one answer, and that is the end of it.
+        case 'function':
+          return (
+            path('M34 40Q28 28 34 15M102 40Q108 28 102 15', ink(k.L, M)) +
+            ellipse(68, 27, 24, 24, block(k)) +
+            path('M50 42Q82 48 86 14Q100 32 84 46Q66 56 50 42Z', flat(INK, 0.22)) +
+            path('M68 32V43', ink(WHITE, 6)) +
+            ellipse(68, 21, 9, 11, ink(WHITE, 4.5)) +
+            path('M50 57Q68 65 86 57', ink(k.L, M)) +
+            path('M52 86V71', ink(k.L, 21)) +
+            rect(40, 72, 62, 30, 10, body(k)) +
+            shade(k, 'M44 92H99Q99 99 92 99H50Q44 99 43 93Z') +
+            path('M52 86V71', ink(k.F, 9)) +
+            path('M69 82H99M69 92H98', ink(k.L, M)) +
+            path('M69 74V100', ink(k.L, M))
+          );
+        // The server: ball up, racket back, and everybody waits on it. The whole game starts here.
+        case 'server':
+          return (
+            ground(k, 64, 101, 42) +
+            path('M58 72L42 97M76 72L92 82L87 98', ink(k.L, 11)) +
+            path('M44 98H31M88 99H77', paint('none', CLAY, 8)) +
+            path('M53 45L34 27', ink(k.L, 11)) +
+            path('M83 45L102 52L107 38', ink(k.L, 11)) +
+            group('rotate(16 107 40)', path('M107 42V26', ink(k.L, 11)) + path('M107 40V27', ink(WOOD, 5)) + racket(k, 107, 13, 13, 15, M)) +
+            path('M52 66H84L88 82H72L68 76L62 83H47Z', block(k, M)) +
+            path('M48 42Q67 33 88 42L84 68H53Z', flat(WHITE)) +
+            shade(k, 'M72 38Q80 38 88 42L84 68H70Q78 54 72 38Z') +
+            path('M48 42Q67 33 88 42L84 68H53Z', ink(k.L, W)) +
+            circle(65, 22, 15, body(k)) +
+            path('M51 16Q55 7 65 7Q76 7 79.500 17Q65 11 51 16Z', flat(k.L)) +
+            path('M50.500 20Q65 13 80 21', ink(CLAY, 6)) +
+            ball(25, 11, 10)
+          );
+        // A cloud over the courts, and the only sun that counts coming out from behind it.
+        case 'internet':
+          return (
+            path('M94 1V-1M124 12L127 9M134 40H136M64 12L61 9', ink(k.L, M)) +
+            ball(94, 40, 30) +
+            path('M30 100A22 22 0 0 1 24 57A27 27 0 0 1 74 44A24 24 0 0 1 104 62A19.500 19.500 0 0 1 106 100Z', body(k, 7)) +
+            shade(k, 'M103 63Q122 64 121.500 80Q121 96.500 106 96.500H30Q14 96 11 82Q26 90 44 84Q60 92 76 82Q98 84 103 63Z') +
+            path('M33 58Q38 47 50 46', ink(k.C, 7))
+          );
+        // The practice wall: whatever is hit at it goes straight back where it came from.
+        case 'firewall':
+          return (
+            ground(k, 66, 101, 64) +
+            rect(4, 8, 76, 92, 5, flat(k.F)) +
+            path(boxes([[4, 30, 28, 22], [56, 30, 24, 22], [18, 52, 38, 22], [4, 74, 28, 26], [56, 74, 24, 26]]), flat(k.C)) +
+            path('M4 30H80M4 52H80M4 74H80M42 10V30M32 30V52M56 30V52M18 52V74M56 52V74M32 74V100M56 74V100', ink(k.L, 4)) +
+            path('M69 11H77V97H69Z', flat(INK, 0.2)) +
+            rect(4, 8, 76, 92, 5, ink(k.L, W)) +
+            path('M128 12L92 44L106 60', ink(k.L, W)) +
+            path('M88 30V22M95 54L88 60M98 38H92', ink(CLAY, M)) +
+            ball(117, 74, 16)
           );
       }
     },

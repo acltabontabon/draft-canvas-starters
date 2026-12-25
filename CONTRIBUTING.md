@@ -109,10 +109,14 @@ stands for: a queue is something things pass through, a data store something tha
   obvious beat when it repeats, and stay quiet: every shape, name and label on top of it has to
   read. A pack with both a light and a dark scheme paints it in the diagram's text colour at low
   opacity, so it follows the theme.
-- **Leave room for the name.** The plain Service, the API, the plain Component and the junction
-  have their name inside and are stretched to whatever size the shape is: draw a frame with a calm
-  middle and ornament only at its edges, not a picture. Keep the API's bottom-right corner clear
-  for its tag. Everything else is a picture with its name beneath.
+- **Leave room for the name.** The plain Service, the plain Component and the junction have their
+  name inside and are stretched to whatever size the shape is: draw a frame with a calm middle and
+  ornament only at its edges, not a picture. Everything else is a picture with its name beneath,
+  apart from a system outside your own (`service:external`): the app draws that as its own dashed
+  card in every style.
+- **Fill the place.** A picture is fitted into its place, never stretched. A Mobile app, a Server
+  and a Device stand in a narrower place than their neighbours: draw them upright and give them a
+  narrower `viewBox` (`FRAMES` in `tools/styles/kit.ts`), or they come out small.
 
 A drawing is an SVG file, `styles/<id>/art/<type>--<kind>.svg` (`database--cache.svg`,
 `service--load-balancer.svg`, `ellipse.svg` for the junction, `backdrop.svg` for the canvas), drawn in any editor. Only shapes and

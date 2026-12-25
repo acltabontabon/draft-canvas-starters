@@ -34,8 +34,6 @@ const rad = (deg: number): number => (deg * Math.PI) / 180;
 
 /** Filled with the shape's own colour and outlined. */
 const body = (k: Kit, w = W): string => paint(k.F, k.L, w);
-/** A deeper pastel of the shape's colour, outlined: lids, bows, roofs. Lies over something pale. */
-const soft = (k: Kit, o = 0.45, w = W): string => `fill="${k.C}" fill-opacity="${o}" stroke="${k.L}" stroke-width="${w}"`;
 const line = (k: Kit, w = M, colour = k.L): string => paint('none', colour, w);
 /** A wash of the shape's accent over its fill. */
 const tint = (k: Kit, o = 0.3): string => `${paint(k.C)} opacity="${o}"`;
@@ -66,6 +64,13 @@ const T =
   (transform: string, sh: Sh): Sh =>
   (a) =>
     group(transform, sh(a));
+
+/**
+ * A deeper pastel of the shape's colour, outlined: lids, bows, roofs. Lies over something pale. The
+ * wash and the outline are two paths: a drawing keeps one opacity for a path, so painted as one the
+ * outline would be as faint as the wash.
+ */
+const soft = (k: Kit, sh: Sh, o = 0.45, w = W): string => sh(tint(k, o)) + sh(line(k, w));
 
 /** What makes it a sticker: a soft cocoa shadow, low and to the right, and a die-cut white edge. */
 const edge = (...shapes: Sh[]): string => shapes.map((sh) => sh(paint(MILK, MILK, RIM))).join('');
@@ -217,12 +222,9 @@ export const cute: Pack = {
   },
   draw: {
     // A felt card, die-cut and stitched round its edge, held to the page by a strip of washi tape:
-    // a heart sewn into the top-left corner, a sparkle in the top-right. An API has a snap
-    // fastener on its left edge, and leaves the bottom-right corner to the "API" tag.
-    serviceCard: (k, kind) => {
-      const api = kind === 'api';
-      const skip = (x: number, y: number) =>
-        (x < 52 && y < 52) || (x > 300 && y < 44) || (Math.abs(x - 174) < 38 && y < 30) || (x > 284 && y > 86) || (api && x < 44 && Math.abs(y - 63) < 24);
+    // a heart sewn into the top-left corner, a sparkle in the top-right.
+    serviceCard: (k) => {
+      const skip = (x: number, y: number) => (x < 52 && y < 52) || (x > 300 && y < 44) || (Math.abs(x - 174) < 38 && y < 30) || (x > 284 && y > 86);
       const [x0, y0, x1, y1, r] = [17, 17, 331, 109, 9];
       const seam =
         stitches(x0 + r + 6, y0, x1 - r - 6, y0, skip) +
@@ -241,14 +243,75 @@ export const cute: Pack = {
         heart(31, 32, 1.9) +
         sparkle(316, 30, 9) +
         circle(303, 21, 2.2, paint(LILAC)) +
-        (api
-          ? circle(23, 63, 10.5, paint(k.C, k.L, 3.5)) + circle(23, 63, 3.6, paint(MILK)) + glint(18.5, 57.5, 0.5)
-          : star(316, 99, 9, paint(MINT)) + circle(301, 106, 2.2, paint(BERRY)))
+        star(316, 99, 9, paint(MINT)) +
+        circle(301, 106, 2.2, paint(BERRY))
       );
     },
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // A counter bell: one tap on the top, and somebody comes.
+        case 'api': {
+          const dome = P('M24 80Q24 31 68 31Q112 31 112 80Z');
+          const plate = R(13, 79, 110, 17, 8);
+          const knob = R(58, 10, 20, 15, 7);
+          return (
+            sticker(dome, plate) + edge(knob) +
+            rect(64, 20, 8, 14, 2, paint(k.L)) +
+            soft(k, knob, 0.55, 4.5) +
+            dome(paint(k.F)) +
+            path('M92 38Q109.5 49 109.5 77.5H86Q100 60 92 38Z', shade(k, 0.2)) +
+            dome(line(k, W)) +
+            plate(body(k)) +
+            plate(tint(k, 0.45)) +
+            rect(22, 83, 34, 4, 2, shine(0.75)) +
+            gloss(43, 47) +
+            face(k, 67, 57) +
+            path('M27 33Q19 25 21 14M109 33Q117 25 115 14', line(k, 4.5, BERRY)) +
+            path('M14 40Q5 31 6 18M122 40Q131 31 130 18', line(k, 4.5, BUTTER))
+          );
+        }
+        // A window with somebody at it: what the whole street sees when it looks in.
+        case 'web-app': {
+          const frame = R(14, 7, 108, 77, 10);
+          const sill = R(5, 82, 126, 15, 7);
+          const cat = P('M45 84V52L42 32Q42 27 47 29L58 36Q68 33 78 36L89 29Q94 27 94 32L91 52V84Z');
+          return (
+            sticker(frame, sill) +
+            frame(body(k)) +
+            rect(22, 14, 92, 68, 5, paint(GLASS)) +
+            path('M24 62L64 14H80L24 80Z', shine(0.75)) +
+            cat(paint(PEACH, k.L, 4.5)) +
+            path('M48 34L55 39L49 44ZM88 34L81 39L87 44Z', `${paint(BERRY)} opacity="0.75"`) +
+            path('M68 38V44M61 39V42M75 39V42', line(k, 3, HONEY)) +
+            face(k, 68, 55, 0.92, 15) +
+            path('M22 14H47Q46 40 22 58ZM114 14H89Q90 40 114 58Z', body(k, 4)) +
+            path('M22 14H47Q46 40 22 58ZM114 14H89Q90 40 114 58Z', tint(k, 0.5)) +
+            path('M34 17Q34 32 26 43M102 17Q102 32 110 43', `${line(k, 2.6)} opacity="0.55"`) +
+            frame(line(k, W)) +
+            sill(body(k)) +
+            sill(tint(k, 0.35)) +
+            rect(14, 86, 40, 3.6, 1.8, shine(0.75)) +
+            heart(116, 90, 1.2)
+          );
+        }
+        // A phone peeping out of a pocket: wherever you go, it is coming too.
+        case 'mobile-app': {
+          const phone = T('rotate(7 68 40)', R(47, 6, 42, 68, 9));
+          const pocket = P('M42 50H94Q98 50 97.6 54L94.6 83Q94 90 87 92.500L71 97.500Q68 98.500 65 97.500L49 92.500Q42 90 41.400 83L38.400 54Q38 50 42 50Z');
+          return (
+            sticker(phone, pocket) +
+            phone(paint(k.L, k.L, W)) +
+            group('rotate(7 68 40)', rect(51.5, 11, 33, 52, 5, paint(GLASS)) + path('M52 40L74 11H81L52 50Z', shine(0.8)) + rect(62, 7, 12, 2.6, 1.3, paint(GLASS)) + face(k, 68, 28, 0.82, 12.5)) +
+            pocket(paint(k.F)) +
+            path('M40 52.500H96L95.200 61H40.800Z', tint(k, 0.5)) +
+            path('M92 62H94.500L92.300 83Q92 88.500 86 90.300L70.500 95.300Q82 86 84 62Z', shade(k, 0.2)) +
+            pocket(line(k, W)) +
+            path('M41.500 62H94.500', line(k, 3)) +
+            path('M47 68L48.300 80M50 86L58 88.800M89 68L87.700 80M86 86L78 88.800', `${line(k, 2.6, k.C)} opacity="0.8"`) +
+            heart(68, 77, 1.7)
+          );
+        }
         // A busy bee: striped, winged, a sting behind.
         case 'worker': {
           const bee = E(64, 62, 42, 28);
@@ -302,8 +365,8 @@ export const cute: Pack = {
             sticker(clock) + edge(left, right) +
             path('M46 88L40 96M90 88L96 96', line(k, 7)) +
             rect(64, 9, 8, 12, 3, paint(k.L)) +
-            left(soft(k, 0.55, 4.5)) +
-            right(soft(k, 0.55, 4.5)) +
+            soft(k, left, 0.55, 4.5) +
+            soft(k, right, 0.55, 4.5) +
             clock(paint(k.F)) +
             path(moon(68, 57, 38), shade(k, 0.22)) +
             clock(line(k, W)) +
@@ -327,7 +390,7 @@ export const cute: Pack = {
             walls(body(k)) +
             path(foot(20, 50, 96, 45, 7, 6), shade(k, 0.18)) +
             rect(22.5, 54, 91, 7, 0, shade(k, 0.2)) +
-            roof(soft(k, 0.5)) +
+            soft(k, roof, 0.5) +
             path('M61 17L24 44', line(k, 4, MILK)) +
             heart(68, 35, 1.8) +
             path('M54 95V75A14 14 0 0 1 82 75V95Z', paint(k.C, k.L, 4.5)) +
@@ -375,6 +438,95 @@ export const cute: Pack = {
             circle(14, 30, 2.6, paint(BERRY))
           );
         }
+        // A party popper: one pull, one bang, all done.
+        case 'function': {
+          const cone = P('M42 30L11 87Q7 97 18 95.500L86 74Z');
+          const mouth = T('rotate(45 64 52)', E(64, 52, 31, 11));
+          return (
+            sticker(cone, mouth) +
+            path('M66 40Q80 34 70 23Q62 14 74 6', line(k, 5, MINT)) +
+            path('M78 56Q90 64 100 56Q111 48 119 60', line(k, 5, LILAC)) +
+            star(99, 24, 14, paint(BUTTER, HONEY, 3)) +
+            heart(120, 36, 1.7) +
+            heart(45, 14, 1.4, PEACH) +
+            circle(118, 12, 4, paint(MINT)) +
+            circle(112, 82, 4.5, paint(BERRY)) +
+            circle(84, 8, 3.200, paint(BERRY)) +
+            sparkle(98, 92, 6, BUTTER) +
+            cone(paint(k.F)) +
+            path('M84 74L18 95.500Q12 96.500 10.500 93Q40 82 62 58Z', shade(k, 0.2)) +
+            path('M31 50L18 74M22 94L40 62', line(k, 0.1)) +
+            cone(line(k, W)) +
+            mouth(body(k)) +
+            mouth(tint(k, 0.55)) +
+            group('rotate(45 64 52)', ellipse(64, 53, 21, 5, paint(k.L))) +
+            glint(33, 54, 0.8, -62) +
+            group('rotate(16 42 70)', face(k, 42, 69, 0.8, 14))
+          );
+        }
+        // The fridge, humming to itself in the corner all day and all night.
+        case 'server': {
+          const box = R(36, 5, 64, 89, 13);
+          const note = (x: number, y: number, colour: string) => ellipse(x, y, 5, 4, paint(colour)) + path(`M${x + 4} ${y - 1}V${y - 17}Q${x + 6} ${y - 11} ${x + 12} ${y - 10}`, paint('none', colour, 3.5));
+          return (
+            sticker(box) +
+            path('M48 92V98M88 92V98', line(k, 8)) +
+            box(paint(k.F)) +
+            path('M38.500 18Q38.500 7.500 49 7.500H87Q97.500 7.500 97.500 18V34H38.500Z', tint(k, 0.42)) +
+            path('M91 36H97.500V81Q97.500 91.500 87 91.500H49Q41 91.500 39 85Q72 88 84 80Q91 74 91 36Z', shade(k, 0.2)) +
+            box(line(k, W)) +
+            path('M38 35H98', line(k, 4)) +
+            path('M47 16V26M47 44V58', line(k, 5)) +
+            glint(60, 14, 0.8, 0) +
+            heart(82, 22, 1.7) +
+            face(k, 69, 60, 0.95, 15) +
+            note(112, 46, BERRY) +
+            note(14, 66, LILAC) +
+            sparkle(116, 72, 6) +
+            circle(24, 32, 3, paint(MINT))
+          );
+        }
+        // A big smiling cloud with a rainbow over it: the sky everybody shares.
+        case 'internet': {
+          const arch = P('M14 72V62A54 54 0 0 1 122 62V72Z');
+          const cloud = P('M31 97A17.500 17.500 0 0 1 25 63A21 21 0 0 1 55 49A22 22 0 0 1 92 52A19 19 0 0 1 113 65A16.500 16.500 0 0 1 107 97Z');
+          const band = (r: number, colour: string) => path(`M${68 - r} 74V62A${r} ${r} 0 0 1 ${68 + r} 62V74`, paint('none', colour, 9.500));
+          return (
+            sticker(arch, cloud) +
+            arch(paint(GLASS, k.L, W)) +
+            band(47, BERRY) +
+            band(38, BUTTER) +
+            band(29, MINT) +
+            cloud(paint(k.F)) +
+            path('M16 84Q20 94.500 31 94.500H107Q120 94 121 80Q114 87 102 87H36Q24 88 16 84Z', shade(k, 0.2)) +
+            cloud(line(k, W)) +
+            gloss(33, 69) +
+            face(k, 69, 72) +
+            sparkle(12, 26, 7, LILAC) +
+            sparkle(126, 30, 6)
+          );
+        }
+        // A brick wall, and a cheerful flame on the other side of it keeping an eye on who comes.
+        case 'firewall': {
+          const flame = P('M70 3Q74 15 87 24Q101 34 101 52Q101 78 68 78Q35 78 35 52Q35 40 44 30Q47 38 54 39Q56 18 70 3Z');
+          const wall = R(8, 60, 120, 38, 8);
+          return (
+            sticker(flame, wall) +
+            flame(paint(PEACH, HONEY, W)) +
+            path('M70 24Q76 34 84 40Q91 47 90 60H46Q44 50 50 46Q60 48 70 24Z', paint(BUTTER)) +
+            glint(47, 45, 0.6, -70) +
+            face(k, 68, 45, 0.95, 15.500) +
+            wall(paint(k.F)) +
+            path(foot(8, 60, 120, 38, 8, 7), shade(k, 0.2)) +
+            path('M10.500 73V68Q10.500 62.500 16 62.500H40V73ZM68 73V86H97V73ZM40 86V95.500H68V86Z', tint(k, 0.4)) +
+            path('M10 73H126M10 86H126M40 62V73M97 62V73M24 73V86M68 73V86M111 73V86M40 86V96M97 86V96', line(k, 3)) +
+            wall(line(k, W)) +
+            ellipse(45, 61, 7.500, 5.500, paint(PEACH, HONEY, 3.500)) +
+            ellipse(91, 61, 7.500, 5.500, paint(PEACH, HONEY, 3.500)) +
+            sparkle(116, 38, 6) +
+            circle(19, 42, 3, paint(BERRY))
+          );
+        }
       }
     },
 
@@ -390,7 +542,7 @@ export const cute: Pack = {
             path('M16.5 58Q30.5 50 44.5 58T72.5 58T100.5 58T123.5 58V83Q123.5 96.5 110 96.5H30Q16.5 96.5 16.5 83Z', tint(k, 0.42)) +
             path('M113 30.8Q123.5 33 123.5 44V83Q123.5 96.5 110 96.5H103Q114 94 114 83Z', shade(k, 0.18)) +
             jar(line(k, W)) +
-            lid(soft(k, 0.55)) +
+            soft(k, lid, 0.55) +
             rect(32.5, 22, 75, 4.5, 2, shade(k, 0.22)) +
             rect(38, 10.5, 30, 4, 2, shine(0.7)) +
             rect(23, 38, 5.5, 20, 2.75, shine(0.85)) +
@@ -535,7 +687,7 @@ export const cute: Pack = {
             path('M14.5 24.5H41V43H14.5ZM70 24.5H99V43H70ZM41 43H70V63H41ZM99 43H125.5V63H99Z', tint(k, 0.4)) +
             path('M41 24.5H70V43H41ZM99 24.5H125.5V43H99ZM14.5 43H41V63H14.5ZM70 43H99V63H70Z', tint(k, 0.14)) +
             cloth(line(k, W)) +
-            top(soft(k, 0.55)) +
+            soft(k, top, 0.55) +
             rect(14, 11.5, 30, 3.6, 1.8, shine(0.75)) +
             face(k, 70, 41, 0.95)
           );
@@ -578,7 +730,7 @@ export const cute: Pack = {
             path('M32.5 34L103.5 40V50Q103.5 55 98 53.5L32.5 39.5Z', shade(k, 0.18)) +
             cone(line(k, W)) +
             grip(paint(k.C, k.L, 4.5)) +
-            bell(soft(k, 0.55, 4.5)) +
+            soft(k, bell, 0.55, 4.5) +
             glint(46, 20.5, 0.75, -11) +
             face(k, 72, 28, 0.8, 14.5) +
             path('M124 19Q133 31 124 43', line(k, 4)) +
@@ -601,7 +753,7 @@ export const cute: Pack = {
               .map(
                 (cx) =>
                   sail(cx)(paint(MILK, k.L, 3.5)) +
-                  hull(cx)(soft(k, 0.5, 3.5)) +
+                  soft(k, hull(cx), 0.5, 3.5) +
                   circle(cx - 6, 31, 2.4, paint(k.T)) +
                   circle(cx + 6, 31, 2.4, paint(k.T)) +
                   ellipse(cx - 12.5, 33.5, 2.8, 1.8, `${paint(BERRY)} opacity="0.65"`) +
@@ -795,7 +947,7 @@ export const cute: Pack = {
             sticker(plate) +
             plate(body(k)) +
             path(foot(12, 6, 96, 88, 22, 8), shade(k, 0.2)) +
-            circle(60, 50, 31, soft(k, 0.3, 3.5)) +
+            soft(k, C(60, 50, 31), 0.3, 3.5) +
             path(moon(60, 50, 31.5, 31.5, 152, 328), shade(k, 0.2)) +
             rect(44.5, 33, 9, 18, 4.5, paint(k.T)) +
             rect(66.5, 33, 9, 18, 4.5, paint(k.T)) +
@@ -819,7 +971,7 @@ export const cute: Pack = {
             sheet(body(k)) +
             path(foot(8, 5, 70, 86, 9, 7), shade(k, 0.18)) +
             path('M56 33.5H75.5V44Q68 36 56 33.5Z', shade(k, 0.22)) +
-            path('M52 5V22Q52 31 61 31H78Z', soft(k, 0.5, 4)) +
+            soft(k, P('M52 5V22Q52 31 61 31H78Z'), 0.5, 4) +
             path('M20 20H40M20 30H33', `${line(k, 3.5)} opacity="0.6"`) +
             face(k, 43, 57, 0.98) +
             heart(65, 78, 1.15)
@@ -845,9 +997,9 @@ export const cute: Pack = {
           const [bitA, bitB] = [R(46, 65, 20, 10, 3.5), R(46, 79, 15, 10, 3.5)];
           return (
             sticker(shaft, bow) + edge(bitA, bitB) +
-            bitA(soft(k, 0.45)) +
-            bitB(soft(k, 0.45)) +
-            shaft(soft(k, 0.45)) +
+            soft(k, bitA, 0.45) +
+            soft(k, bitB, 0.45) +
+            soft(k, shaft, 0.45) +
             rect(39.5, 58, 3, 28, 1.5, shine(0.6)) +
             bow(paint(k.F)) +
             path('M71 26Q71 38 45 51Q62 38 64 16Q70 19 71 26Z', shade(k, 0.2)) +
@@ -937,7 +1089,7 @@ export const cute: Pack = {
           return (
             sticker(base, ball) +
             base(paint(k.F)) +
-            base(soft(k, 0.45)) +
+            soft(k, base, 0.45) +
             ball(paint(GLASS)) +
             path(moon(43, 38, 31), shade(k, 0.2)) +
             path('M30 30L55 26M30 30L57 47M32 50L55 26M32 50L57 47', `${line(k, 2.6)} opacity="0.5"`) +

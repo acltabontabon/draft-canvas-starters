@@ -204,46 +204,78 @@ export const weeb: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      // A manga panel: two corners inked solid, screentone fading in from the other two, a
-      // sparkle where the light catches. The middle is bare paper for the name.
-      if (kind === 'generic')
-        return (
-          panel(k) +
-          tone(k, 258, 11, 76, 34, (x, y) => (x - 258) / 76 > (y - 9) / 34) +
-          tone(k, 9, 84, 76, 34, (x, y) => (85 - x) / 76 > (118 - y) / 34) +
-          panelEdge(k) +
-          path('M3 8Q3 3 8 3H32L3 32Z', flat(k.L)) +
-          path('M339 118Q339 123 334 123H310L339 94Z', flat(k.L)) +
-          sparkle(318, 23, 13, VERMILION) +
-          sparkle(298, 37, 6, SUN, k)
-        );
-      // An API is the same panel with a small shrine gate standing on its left edge, the way in.
-      // Speed lines run in along the bottom left; the bottom right is left bare for "API".
-      return (
-        panel(k) +
-        tone(k, 258, 11, 76, 34, (x, y) => (x - 258) / 76 > (y - 9) / 34) +
-        speed(k, [
-          [6, 110, 44, 110, 4],
-          [6, 117, 62, 117, 4],
-        ], 0.5) +
-        panelEdge(k) +
-        path('M3 8Q3 3 8 3H32L3 32Z', flat(k.L)) +
-        // Small, and hard against the edge: a long name runs the width of the card and must not meet it.
-        group(
-          'translate(1.5 26) scale(0.62)',
-          rect(12, 52, 6, 32, 0, paint(VERMILION, k.L, 3.5)) +
-            rect(27, 52, 6, 32, 0, paint(VERMILION, k.L, 3.5)) +
-            rect(8, 59, 29, 6, 0, paint(VERMILION, k.L, 3.5)) +
-            path('M4 51Q22.5 56 41 51L39 43Q22.5 48 6 43Z', paint(VERMILION, k.L, 3.5)),
-        ) +
-        sparkle(318, 23, 13, VERMILION) +
-        sparkle(298, 37, 6, SUN, k)
-      );
-    },
+    // A manga panel: two corners inked solid, screentone fading in from the other two, a sparkle
+    // where the light catches. The middle is bare paper for the name.
+    serviceCard: (k) =>
+      panel(k) +
+      tone(k, 258, 11, 76, 34, (x, y) => (x - 258) / 76 > (y - 9) / 34) +
+      tone(k, 9, 84, 76, 34, (x, y) => (85 - x) / 76 > (118 - y) / 34) +
+      panelEdge(k) +
+      path('M3 8Q3 3 8 3H32L3 32Z', flat(k.L)) +
+      path('M339 118Q339 123 334 123H310L339 94Z', flat(k.L)) +
+      sparkle(318, 23, 13, VERMILION) +
+      sparkle(298, 37, 6, SUN, k),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // A street stall, its curtain out and its lantern lit: sit down, say what you want, and it
+        // is put in front of you.
+        case 'api':
+          return (
+            path('M2 101H134', ink(k.L, 5)) +
+            rect(20, 26, 80, 42, 0, flat(SUN)) +
+            path('M50 60H70L67 52H53ZM56 47Q52 42 56 38M65 47Q61 42 65 38', paint(k.T, k.T, 2.5)) +
+            path('M20 26V74M100 26V74', ink(k.L, 7)) +
+            path('M23 27H47V46Q35 50 23 46ZM48 27H72V46Q60 50 48 46ZM73 27H97V46Q85 50 73 46Z', paint(VERMILION, k.L, 3.5)) +
+            path('M35 33a4 4 0 1 0 .1 0ZM60 33a4 4 0 1 0 .1 0ZM85 33a4 4 0 1 0 .1 0Z', flat(WHITE)) +
+            path('M2 28L18 6H102L118 28Z', paint(k.C, k.L, W)) +
+            cel(k, 'M88 8H101L114 26H98Z', 0.28) +
+            hi('M22 11H70', 3) +
+            rect(16, 72, 88, 23, 0, body(k)) +
+            cel(k, 'M80 74H102V93H88Z') +
+            path('M36 74V93M56 74V93', ink(k.L, 2.6, 0.5)) +
+            rect(8, 63, 104, 11, 2, body(k, 5)) +
+            circle(88, 90, 11, paint(k.C, k.L, 4.5)) +
+            circle(88, 90, 3, flat(k.L)) +
+            path('M121 28V36', ink(k.L, 3.5)) +
+            ellipse(121, 48, 10.5, 13, paint(VERMILION, k.L, 4)) +
+            path('M114 43H128M113 48H129M114 53H128', ink(k.L, 2, 0.55)) +
+            path('M115 35.500H127M115 60.500H127', ink(k.L, 4.5))
+          );
+        // A story told on a screen, a line at a time: somebody speaks, and it waits for you to press.
+        case 'web-app':
+          return (
+            rect(5, 5, 126, 95, 9, body(k)) +
+            cel(k, 'M128.500 20V91Q128.500 97.500 122 97.500H20L26 91H122V26Z') +
+            rect(14, 14, 108, 77, 3, flat(GLASS)) +
+            circle(96, 36, 14, flat(VERMILION)) +
+            path('M14 66Q30 38 50 52Q68 30 88 52Q104 42 122 60V91H14Z', flat(k.C)) +
+            cel(k, 'M68 41Q78 41 88 52Q104 42 122 60V91H84Q88 62 68 41Z', 0.28) +
+            path(petal(28, 28, 7, 35) + petal(54, 23, 6, -20) + petal(72, 34, 5, 50), paint(SAKURA, k.L, 1.8)) +
+            rect(14, 14, 108, 77, 3, ink(k.L, 4)) +
+            rect(20, 61, 96, 26, 4, paint(WHITE, k.L, 3.5)) +
+            rect(26, 52, 34, 13, 3, paint(VERMILION, k.L, 3.5)) +
+            path('M30 73H92M30 80.500H74', ink(k.T, 3.5)) +
+            poly('99,74 110,74 104.5,82', flat(VERMILION))
+          );
+        // The compact that starts every transformation, flipped open: it fits the hand, and you are
+        // never without it.
+        case 'mobile-app':
+          return (
+            circle(68, 27, 23, paint(k.C, k.L, W)) +
+            cel(k, 'M86 13Q95 31 82 43Q70 51 56 46Q82 42 86 13Z', 0.28) +
+            circle(68, 27, 14.5, paint(GLASS, k.L, 3.5)) +
+            hi('M61 32L73 20M68 35L76 27', 3) +
+            circle(68, 77, 23, body(k)) +
+            cel(k, 'M86 63Q95 81 82 93Q70 101 56 96Q82 92 86 63Z') +
+            rect(57, 48, 22, 9, 2.5, paint(SUN, k.L, 3.5)) +
+            poly(burst(68, 79, 15, 7.2, 5), paint(SUN, k.L, 3.2)) +
+            circle(68, 79.500, 4.2, paint(VERMILION, k.L, 2.5)) +
+            hi('M50 74Q52 66 58 62', 3) +
+            sparkle(97, 52, 9, VERMILION) +
+            sparkle(38, 50, 7, SUN, k) +
+            sparkle(98, 6, 5.5, SUN, k)
+          );
         // A boxy helper mecha, fists at its sides, a cog on its chest: it does the work.
         case 'worker':
           return (
@@ -350,6 +382,90 @@ export const weeb: Pack = {
             cel(k, 'M58 6L86 57H72Z', 0.24) +
             circle(70, 96, 4.5, flat(VERMILION))
           );
+        // A throwing star on its way: one flick of the wrist, one thing done.
+        case 'function': {
+          const [cx, cy] = [84, 46];
+          const tip = (i: number, r: number, off = 0) => `${n(cx + r * Math.cos(rad(-58 + i * 90 + off)))} ${n(cy + r * Math.sin(rad(-58 + i * 90 + off)))}`;
+          const blades = [0, 1, 2, 3].map((i) => `${i ? 'L' : 'M'}${tip(i, 45)}Q${tip(i, 24, 16)} ${tip(i, 17, 45)}`).join('') + 'Z';
+          const dark = [0, 1, 2, 3].map((i) => `M${cx} ${cy}L${tip(i, 45)}Q${tip(i, 24, 16)} ${tip(i, 17, 45)}Z`).join('');
+          return (
+            speed(k, [
+              [2, 92, 56, 70, 7],
+              [2, 66, 42, 54, 5.5],
+              [30, 102, 74, 84, 5.5],
+              [4, 44, 34, 38, 4],
+            ]) +
+            path(blades, body(k)) +
+            path(dark, flat(k.L, 0.28)) +
+            path(blades, ink(k.L, W)) +
+            circle(cx, cy, 11, paint(VERMILION, k.L, 4)) +
+            circle(cx, cy, 4, flat(WHITE)) +
+            hi(`M${tip(3, 36, 7)}L${tip(3, 22, 15)}`, 3) +
+            sparkle(122, 88, 10, SUN, k) +
+            sparkle(36, 14, 7, SUN, k)
+          );
+        }
+        // The vending machine on the corner: nobody minds it, and it is lit all night.
+        case 'server': {
+          const bottle = (x: number, y: number, colour: string) => path(`M${x + 2.500} ${y}h4v3.500l2.500 3.500v9h-9v-9l2.500-3.500Z`, paint(colour, k.L, 2));
+          return (
+            path('M12 101H130', ink(k.L, 5)) +
+            rect(22, 4, 72, 94, 5, body(k)) +
+            cel(k, 'M84 6H88Q92 6 92 10V92Q92 96 88 96H28L34 90H84Z') +
+            path('M24.500 18V9Q24.500 6.500 27 6.500H89Q91.500 6.500 91.500 9V18Z', flat(VERMILION)) +
+            hi('M30 12H58', 3) +
+            rect(29, 22, 47, 45, 2, paint(GLASS, k.L, 3.5)) +
+            [SUN, k.C, VERMILION, SUN].map((colour, i) => bottle(31.500 + i * 10.800, 25, colour)).join('') +
+            [VERMILION, SUN, k.C, VERMILION].map((colour, i) => bottle(31.500 + i * 10.800, 47, colour)).join('') +
+            path('M31 43.500H74', ink(k.L, 3)) +
+            path('M81 27H88M81 35H88M81 43H88', ink(k.L, 4)) +
+            circle(84.500, 54, 3.500, flat(VERMILION)) +
+            rect(32, 75, 42, 14, 3, paint(k.T, k.L, 3.5)) +
+            path('M38 82H68', ink(k.C, 3.5)) +
+            rect(103, 64, 22, 36, 4, paint(k.C, k.L, 5)) +
+            cel(k, 'M117 66H123V98H117Z', 0.28) +
+            circle(113, 76, 4.500, flat(k.T)) +
+            sparkle(112, 24, 11, SUN, k) +
+            sparkle(10, 40, 6.500, SUN, k)
+          );
+        }
+        // A thunderhead over the whole town on a summer afternoon, a plane drawing its line past it.
+        case 'internet':
+          return (
+            path('M74 52L106 28', ink(k.L, 9)) +
+            path('M74 52L106 28', ink(WHITE, 4)) +
+            group(
+              'translate(116 20) rotate(53)',
+              path('M0 -15Q4 -12 4 -5L17 5V10L4 7L3 13L8 17V20L0 18L-8 20V17L-3 13L-4 7L-17 10V5L-4 -5Q-4 -12 0 -15Z', paint(VERMILION, k.L, 3)),
+            ) +
+            path('M28 97A20 20 0 0 1 17 60A25 25 0 0 1 34 24A27 27 0 0 1 82 28A21 21 0 0 1 104 58A21 21 0 0 1 107 97Z', body(k)) +
+            cel(k, 'M81 29.500Q96 36 90 54Q84 68 66 64Q72 80 56 84Q38 88 28 78Q18 76 11 70Q6 92 28 94.500H107Q122 92 121.500 76Q118 61 102.500 60Q107 34 81 29.500Z') +
+            path('M31 45Q32 35 41 32M24 78Q14 72 17 62M58 62Q48 62 46 53M92 78Q92 69 101 66', ink(k.L, 3.500, 0.8)) +
+            hi('M41 25Q47 16.500 58 16', 3.5, 0.95) +
+            sparkle(128, 52, 7, SUN, k)
+          );
+        // A warding rope between two fire baskets, its paper streamers folded: nothing unclean
+        // comes past it.
+        case 'firewall': {
+          const post = (x: number) =>
+            path(`M${x - 13} 25H${x + 13}L${x + 9} 37H${x - 9}Z`, paint(k.C, k.L, 4)) +
+            rect(x - 6, 37, 12, 63, 0, body(k, 5)) +
+            cel(k, `M${x + 1} 39H${x + 4}V98H${x + 1}Z`, 0.35) +
+            path(`M${x + 1} 1Q${x + 4} 7 ${x + 9} 12Q${x + 14} 18 ${x + 10} 25H${x - 10}Q${x - 15} 17 ${x - 7} 11Q${x - 5} 15 ${x - 3} 15Q${x - 3} 7 ${x + 1} 1Z`, paint(VERMILION, k.L, 3)) +
+            path(`M${x + 1} 13Q${x + 6} 19 ${x + 4} 25H${x - 5}Q${x - 6} 20 ${x + 1} 13Z`, flat(SUN));
+          const paper = (x: number, y: number) => poly(`${x - 7},${y} ${x + 5},${y} ${x + 5},${y + 11} ${x + 12},${y + 11} ${x + 4},${y + 23} ${x + 10},${y + 23} ${x - 4},${y + 40} ${x - 1},${y + 27} ${x - 8},${y + 27} ${x - 1},${y + 14} ${x - 7},${y + 14}`, paint(WHITE, k.L, 3));
+          return (
+            path('M2 101H134', ink(k.L, 5)) +
+            paper(43, 56) +
+            paper(68, 60) +
+            paper(93, 56) +
+            post(17) +
+            post(119) +
+            path('M13 47Q68 73 123 47', ink(k.L, 18)) +
+            path('M13 47Q68 73 123 47', ink(SUN, 10)) +
+            path('M23 47L30 58M36 51L43 62M50 54L56 65M64 55L70 66M79 54L84 65M93 51L98 61M107 46L112 56', ink(k.L, 3))
+          );
+        }
       }
     },
 

@@ -146,34 +146,72 @@ export const cyberpunk: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      // A HUD wall panel: a raised label tab along the top with hazard ticks on it, a lit header
-      // band, corner brackets, and a calm dark field for the words. The API's panel starts further
-      // in and has a jack socket let into its left edge: the thing others plug into. Its bottom
-      // right is left clear for "API".
-      const x = kind === 'api' ? 20 : 8;
-      const panel = `${x},30 ${x + 22},8 136,8 148,20 340,20 340,122 ${x + 14},122 ${x},108`;
-      const ticks = [x + 32, x + 46, x + 60].map((a) => `M${a} 21l7 -9h7l-7 9z`).join('');
-      return (
-        neon(k, panel, 5) +
-        lit(k, `${x + 3},30.5 ${x + 23},10.5 135,10.5 147,22.5 337.5,22.5 337.5,27 ${x + 3},27`, 0.26) +
-        toneD(ticks, YEL) +
-        rect(112, 13.5, 14, 5, 0, paint(MAG)) +
-        line(`M${x + 24} 8H134`, WHT, 1.6, 0.75) +
-        shade(`${x + 9},113 337.5,113 337.5,119.5 ${x + 15},119.5`, 0.3) +
-        toneD(box(327, 46, 8, 3) + box(327, 55, 8, 3) + box(327, 64, 8, 3) + box(327, 73, 8, 3), k.L, 0.6) +
-        line(`M${x + 12} 96V108H${x + 24}` + (kind === 'api' ? '' : 'M318 110H330V98'), k.C, 3.5) +
-        line(`M${x + 44} 129H152`, CYN, 3, 0.9) +
-        line('M250 129H306', MAG, 3, 0.9) +
-        (kind === 'api'
-          ? rect(1, 46, 36, 52, 0, paint(k.L) + o(0.24)) + rect(5, 50, 28, 44, 0, paint(INK, k.L, 5)) + rect(12, 59, 14, 7, 0, paint(CYN)) + rect(12, 78, 14, 7, 0, paint(CYN))
-          : // Nothing below the tab: a service's description is written there.
-            '')
-      );
-    },
+    // A HUD wall panel: a raised label tab along the top with hazard ticks on it, a lit header
+    // band, corner brackets, and a calm dark field for the words. Nothing below the tab: a
+    // service's description is written there.
+    serviceCard: (k) =>
+      neon(k, '8,30 30,8 136,8 148,20 340,20 340,122 22,122 8,108', 5) +
+      lit(k, '11,30.5 31,10.5 135,10.5 147,22.5 337.5,22.5 337.5,27 11,27', 0.26) +
+      toneD([40, 54, 68].map((a) => `M${a} 21l7 -9h7l-7 9z`).join(''), YEL) +
+      rect(112, 13.5, 14, 5, 0, paint(MAG)) +
+      line('M32 8H134', WHT, 1.6, 0.75) +
+      shade('17,113 337.5,113 337.5,119.5 23,119.5', 0.3) +
+      toneD(box(327, 46, 8, 3) + box(327, 55, 8, 3) + box(327, 64, 8, 3) + box(327, 73, 8, 3), k.L, 0.6) +
+      line('M20 96V108H32M318 110H330V98', k.C, 3.5) +
+      line('M52 129H152', CYN, 3, 0.9) +
+      line('M250 129H306', MAG, 3, 0.9),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // A vending machine on a street corner: ask by number, and down it comes.
+        case 'api':
+          return (
+            neon(k, cut(28, 4, 80, 96, 8)) +
+            pad(39, 11, 58, 9, MAG) +
+            rect(38, 28, 38, 46, 0, paint(INK, k.L, 3.5)) +
+            toneD(box(44, 32, 10, 15) + box(60, 54, 10, 15), CYN) +
+            toneD(box(60, 32, 10, 15), YEL) +
+            toneD(box(44, 54, 10, 15), MAG) +
+            toneD(box(44, 32, 3.5, 15) + box(60, 32, 3.5, 15) + box(44, 54, 3.5, 15) + box(60, 54, 3.5, 15), WHT, 0.55) +
+            line('M40 50.5H74', k.L, 3) +
+            toneD(box(82, 30, 6, 6) + box(91, 30, 6, 6) + box(82, 40, 6, 6) + box(82, 50, 6, 6) + box(91, 50, 6, 6), k.C) +
+            toneD(box(91, 40, 6, 6), YEL) +
+            line('M83 64H96', CYN, 4) +
+            rect(38, 81, 60, 12, 0, paint(INK, k.L, 3.5)) +
+            pad(60, 84, 15, 6, CYN) +
+            shade('100,24 105,24 105,91 99,97 100,97', 0.4) +
+            lit(k, '31,14 37,8 44,8 31,21')
+          );
+        // A billboard over the street: the one screen everybody in the block can see.
+        case 'web-app':
+          return (
+            line('M34 74V101M102 74V101M34 100L102 76M34 76L102 100', k.L, 4.5) +
+            line('M16 76H120', k.L, 5) +
+            neon(k, cut(5, 5, 126, 66, 11)) +
+            tone(cut(13, 13, 110, 50, 6), INK, 0.65) +
+            circle(39, 38, 17, paint(MAG)) +
+            toneD(box(20, 38, 38, 3) + box(20, 44, 38, 4) + box(20, 51, 38, 5), INK) +
+            line('M67 22H114', CYN, 5) +
+            line('M67 33H100', k.T, 4) +
+            pad(68, 43, 34, 11, YEL) +
+            lit(k, '8,17 17,8 40,8 8,40') +
+            toneD(box(112, 43, 5, 4) + box(107, 50, 10, 4), CYN, 0.8) +
+            lamp(16, 85, 3.4, YEL) +
+            lamp(120, 85, 3.4, YEL)
+          );
+        // A chromed hand, a screen let into its palm: it goes wherever you do.
+        case 'mobile-app':
+          return (
+            neon(k, '51,101 51,90 37,74 36,56 42,51 48,57 48,24 52,19 57,19 61,24 61,14 65,9 70,9 74,14 74,18 78,14 82,14 86,18 86,30 90,27 94,27 98,31 98,72 88,90 88,101', 5, 7) +
+            line('M61 24V44M74 18V44M86 30V44', k.L, 4) +
+            line('M50 32H59M63 26H72M76 29H84M88 40H96', k.L, 2.6, 0.75) +
+            rect(52, 49, 38, 32, 0, paint(CYN) + o(0.24)) +
+            rect(55, 52, 32, 26, 0, paint(INK, CYN, 3.5)) +
+            toneD(box(60, 57, 6, 6) + box(76, 57, 6, 6), MAG) +
+            toneD(box(68, 57, 6, 6) + box(60, 67, 14, 5), YEL) +
+            toneD(box(76, 67, 6, 5), CYN) +
+            line('M54 92H85', YEL, 4)
+          );
         // A quad-rotor drone from above: four rotors on crossed arms, one eye. It does the errands.
         case 'worker': {
           const rotors = ring(28, 26, 19) + ring(108, 26, 19) + ring(28, 78, 19) + ring(108, 78, 19);
@@ -261,6 +299,71 @@ export const cyberpunk: Pack = {
             path(eyes, paint(INK, CYN, 3.5)) +
             line('M56 76V87M68 74V89M80 76V87', k.T, I) +
             tone('57,7 79,7 68,22', YEL)
+          );
+        }
+        // A neon lambda over somebody's door: dark until it is asked for, then lit, then dark.
+        case 'function':
+          return (
+            line('M108 84L122 84V101', k.L, 4) +
+            neon(k, cut(20, 5, 90, 90, 13)) +
+            tone(cut(29, 14, 72, 72, 8), INK, 0.6) +
+            lit(k, '23,19 34,8 60,8 23,45') +
+            tube('M46 27H54L63 38L85 74M64 41L45 74', MAG, 8, 11, true) +
+            line('M91 24L98 17M94 34H103M85 18V11', YEL, 4) +
+            toneD(box(27, 81, 5, 5) + box(98, 81, 5, 5), k.C) +
+            rect(117, 95, 10, 7, 0, paint(YEL))
+          );
+        // A cabinet of blades, its fan turning, its cables out across the floor.
+        case 'server':
+          return (
+            tube('M34 92V100H10M58 92V100', CYN, 4, 6) +
+            tube('M102 92V100H126M80 92V100', MAG, 4, 6) +
+            neon(k, cut(14, 5, 108, 86, 10)) +
+            shade('112,20 119,20 119,80 111,88 24,88 17,81 112,81', 0.4) +
+            lit(k, '17,18 27,8 48,8 17,39') +
+            circle(49, 47, 25, paint(INK, k.L, 4.5)) +
+            path('M49 47Q50 30 62 28Q66 40 49 47ZM49 47Q64 54 60 66Q48 66 49 47ZM49 47Q35 57 26 49Q32 38 49 47Z', paint(k.C)) +
+            lamp(49, 47, 5, CYN) +
+            [17, 34, 51, 68].map((y) => rect(82, y, 29, 11, 0, paint(INK, k.L, 3))).join('') +
+            toneD(box(86, 20.5, 5, 4) + box(86, 37.5, 5, 4) + box(86, 71.5, 5, 4), CYN) +
+            toneD(box(86, 54.5, 5, 4), YEL) +
+            line('M96 22.5H107M96 39.5H107M96 56.5H107M96 73.5H107', k.T, 2.6, 0.85)
+          );
+        // The net itself: a wireframe world, turning over a plane with no end to it.
+        case 'internet':
+          return (
+            line('M2 101H134M14 92H122M46 84L20 101M58 84L48 101M78 84L88 101M90 84L116 101', MAG, 3, 0.95) +
+            neonD(k, ring(68, 43, 38), W, 9) +
+            toneD('M68 5A38 38 0 0 0 30 43H42A40 40 0 0 1 68 5Z', k.L, 0.3) +
+            toneD('M80 7A38 38 0 0 1 80 79Q102 43 80 7Z', INK, 0.4) +
+            tube('M32 32H104M32 55H104', CYN, 3, 5) +
+            tube('M68 6V80M68 6Q36 43 68 80M68 6Q100 43 68 80', CYN, 3, 5) +
+            lamp(52, 32, 4.5, YEL) +
+            lamp(84, 55, 4.5, MAG) +
+            circle(68, 32, 3.2, paint(WHT)) +
+            circle(52, 55, 3.2, paint(WHT))
+          );
+        // A hard-light barrier, cell on cell, and the one that has just been hit.
+        case 'firewall': {
+          const cell = (cx: number, cy: number, r = 19) =>
+            [[0, -r], [r * 0.87, -r / 2], [r * 0.87, r / 2], [0, r], [-r * 0.87, r / 2], [-r * 0.87, -r / 2]].map(([x, y]) => `${Math.round((cx + x) * 10) / 10},${Math.round((cy + y) * 10) / 10}`).join(' ');
+          const calm: [number, number][] = [
+            [58, 21],
+            [93, 21],
+            [40.5, 51],
+            [110.5, 51],
+            [58, 81],
+            [93, 81],
+          ];
+          return (
+            calm.map(([x, y]) => poly(cell(x, y), paint('none', k.L, 12) + o(0.24))).join('') +
+            calm.map(([x, y]) => poly(cell(x, y), paint(k.F, k.L, 4.5))).join('') +
+            calm.map(([x, y]) => tone(`${x},${y - 14} ${x + 12},${y - 7} ${x - 12},${y + 7} ${x - 12},${y - 7}`, k.L, 0.32)).join('') +
+            poly(cell(75.5, 51, 25), paint(MAG) + o(0.3)) +
+            poly(cell(75.5, 51), paint(MAG, WHT, 3)) +
+            tone('75.5,35 79.5,46 91,43 83,51 91,59 79.5,56 75.5,67 71.5,56 60,59 68,51 60,43 71.5,46', YEL) +
+            circle(75.5, 51, 4.5, paint(WHT)) +
+            tube('M2 27L22 34M0 51H16M2 75L22 68', MAG, 4, 6)
           );
         }
       }

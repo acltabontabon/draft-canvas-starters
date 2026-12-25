@@ -141,26 +141,67 @@ export const highFantasy: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      switch (kind) {
-        // An illuminated panel, a vine climbing its left margin.
-        case 'generic':
-          return panel(k) + vine(17, 38);
-        // The same, with a drop-cap tile in lapis and a golden door in it: the thing others come to.
-        case 'api':
-          return (
-            panel(k) +
-            rect(12, 38, 34, 42, 3, paint(LAPIS, GOLD, 3.5)) +
-            path('M20 75V57Q20 46 29 46Q38 46 38 57V75Z', gold(2)) +
-            burn('M29 46Q38 46 38 57V75H31V52Q31 48 29 46Z') +
-            circle(26, 62, 2.5, paint(LAPIS)) +
-            path(starD(29, 96, 9) + starD(17, 110, 4), paint(GOLD, GOLD_D, 1.5))
-          );
-      }
-    },
+    // An illuminated panel, a vine climbing its left margin.
+    serviceCard: (k) => panel(k) + vine(17, 38),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // The village well: everybody comes to it with their own need, and draws what they came for.
+        case 'api':
+          return (
+            ground(k, 68, 100.5, 52) +
+            path('M32 32V68M104 32V68', line(k, 8)) +
+            path('M32 44H112V54', line(k, 5)) +
+            circle(112, 56, 4.5, gold(2)) +
+            path('M68 44V54', paint('none', GOLD_D, 3.5)) +
+            path('M56 54H80L77 72H59Z', paint(k.C, k.L, 4)) +
+            path('M57 61H79', paint('none', GOLD, 3.5)) +
+            poly('68,3 122,33 14,33', dark(k, 4)) +
+            hi('M24 29L66 6', 3, 0.5) +
+            path('M44 20l5 5l-5 5l-5-5ZM68 14l5 5l-5 5l-5-5ZM92 20l5 5l-5 5l-5-5Z', paint(GOLD)) +
+            path('M20 68H116L110 99H26Z', body(k, 5.5)) +
+            sh(k, 'M84 70.5H113L107.5 96.5H78Z', 0.24) +
+            path('M23 82H113M46 68V82M74 68V82M98 68V82M36 82V99M60 82V99M87 82V99', line(k, 3)) +
+            rect(14, 63, 108, 10, 4, body(k, 5)) +
+            hi('M20 66.5H112', 2, 0.9)
+          );
+        // A stained-glass window: whoever stops in front of it sees the whole story.
+        case 'web-app':
+          return (
+            path('M18 90V48Q20 17 68 3Q116 17 118 48V90Z', paint(k.L, k.L, 5)) +
+            path('M28 86V58Q28 49 37 45Q46 49 46 58V86Z', paint(LAPIS)) +
+            path('M54 86V56Q54 47 68 42Q82 47 82 56V86Z', paint(k.C)) +
+            path('M90 86V58Q90 49 99 45Q108 49 108 58V86Z', paint(LAPIS)) +
+            path('M28 72L46 62V86H28ZM108 72L90 62V86H108Z', paint(VERD)) +
+            path('M54 74L68 62L82 74V86H54Z', paint(VERM)) +
+            path(starD(68, 57, 9), paint(GOLD)) +
+            circle(68, 24, 13, paint(GOLD)) +
+            path('M68 11V37M55 24H81', line(k, 3)) +
+            circle(68, 24, 5, paint(VERM, k.L, 2.5)) +
+            path('M44 26Q38 30 35 36Q44 38 48 34ZM92 26Q98 30 101 36Q92 38 88 34Z', paint(k.C)) +
+            hi('M33 80V62M59 70V58M95 80V62', 3, 0.5) +
+            rect(8, 89, 120, 12, 4, body(k, 5)) +
+            sh(k, 'M76 91.5H125.5V98.5H70Z') +
+            path('M24 95l5-4.5l5 4.5l-5 4.5ZM102 95l5-4.5l5 4.5l-5 4.5Z', paint(GOLD))
+          );
+        // A girdle book: small enough to hang from the belt by its knotted cover, and be read
+        // wherever the road goes.
+        case 'mobile-app':
+          return (
+            path('M50 46Q62 40 62 18H74Q74 40 86 46Z', body(k, 5)) +
+            sh(k, 'M69 20H72Q72 40 84 44H70Z', 0.26) +
+            circle(68, 12, 8.5, gold(3)) +
+            path('M63 12Q68 6 73 12M63 13Q68 18 73 13', paint('none', GOLD_D, 2.2)) +
+            rect(43, 44, 56, 56, 5, body(k, 5)) +
+            path('M88 47V97', line(k, 2.4)) +
+            path('M94 50V96', line(k, 2.4)) +
+            rect(38, 41, 47, 59, 5, dark(k, 4)) +
+            hi('M42.5 48V92', 2.5, 0.45) +
+            rect(47, 49, 30, 43, 3, paint('none', GOLD, 2.6)) +
+            path(starD(62, 70.5, 13), gold(1.5)) +
+            circle(62, 70.5, 3.6, paint(VERM)) +
+            rect(80, 64, 22, 12, 3, gold(2.5))
+          );
         // An anvil, a hammer coming down on it and sparks flying: work being done.
         case 'worker':
           return (
@@ -257,6 +298,80 @@ export const highFantasy: Pack = {
             sh(k, 'M31 95.5H113Q112 98.5 109 98.5H35Q32 98.5 31 95.5Z') +
             circle(72, 94.5, 8.5, paint(VERM, k.L, 2.5)) +
             path(starD(72, 94.5, 5), paint(GOLD))
+          );
+        // A wand, and the spell just gone from it: one flick, one thing done.
+        case 'function':
+          return (
+            path('M70 60Q104 74 124 52', paint('none', LAPIS, 4.5)) +
+            path('M44 32Q46 10 66 8', paint('none', VERD, 4.5)) +
+            path('M20 88L80 38', line(k, 14)) +
+            path('M20 88L80 38', paint('none', k.F, 5)) +
+            path('M14 93L40 71', line(k, 17)) +
+            path('M38 73L43 69M23 85.5L28 81.5', paint('none', GOLD, 15)) +
+            path('M70 46L76 41', paint('none', GOLD, 13)) +
+            path(starD(94, 28, 27), gold(3)) +
+            burn('M94 28L101 35L121 28L101 21ZM94 28L87 35L94 55L101 35Z', 0.4) +
+            circle(94, 28, 5.5, paint(GOLD_H)) +
+            stars([126, 74, 8], [30, 20, 7], [58, 24, 4.5], [104, 88, 5])
+          );
+        // A windmill on its rise: it turns day and night, whoever's grain it is.
+        case 'server':
+          return (
+            path('M10 101Q36 84 68 84Q100 84 126 101Z', paint(VERD, k.L, 4)) +
+            path('M48 94L55 42H81L88 94Z', body(k, 5.5)) +
+            sh(k, 'M70 44.5H78.5L85 91.5H70Z', 0.24) +
+            path('M60 94V80Q60 72 68 72Q76 72 76 80V94Z', paint(k.T)) +
+            path('M50 46Q50 24 68 24Q86 24 86 46Z', dark(k, 4)) +
+            hi('M56 40Q57 30 66 28.5', 2.8, 0.5) +
+            [32, 122, 212, 302]
+              .map((turn) =>
+                group(
+                  `translate(68 43) rotate(${turn})`,
+                  path('M0 -4V-42', line(k, 4.5)) + rect(1, -42, 14, 30, 0, paint(VELLUM, k.L, 3)) + path('M1 -32H15M1 -22H15M8 -42V-12', line(k, 2)),
+                ),
+              )
+              .join('') +
+            circle(68, 43, 7, gold(3))
+          );
+        // An armillary sphere: the whole world at the middle, and everything that turns about it.
+        case 'internet': {
+          const hoop = (rx: number, ry: number, turn: number, half = '') =>
+            group(
+              `translate(68 45) rotate(${turn})`,
+              path(half || `M${-rx} 0A${rx} ${ry} 0 1 0 ${rx} 0A${rx} ${ry} 0 1 0 ${-rx} 0Z`, line(k, 9)) + path(half || `M${-rx} 0A${rx} ${ry} 0 1 0 ${rx} 0A${rx} ${ry} 0 1 0 ${-rx} 0Z`, paint('none', GOLD, 4)),
+            );
+          return (
+            ground(k, 68, 101, 34) +
+            path('M42 101Q46 91 62 90V82H74V90Q90 91 94 101Z', dark(k, 4)) +
+            path('M54 95.5H82', paint('none', GOLD, 3)) +
+            hoop(38, 38, 0) +
+            hoop(38, 13, -24) +
+            circle(68, 45, 17, paint(LAPIS, k.L, 4.5)) +
+            path('M56 40Q62 31 70 33Q72 40 65 43Q62 50 56 46ZM72 47Q79 43 82 48Q80 56 73 57Q70 52 72 47Z', paint(VERD)) +
+            sh(k, 'M75 31Q83 37 82 47Q80 58 68 60Q77 48 75 31Z', 0.3) +
+            hoop(38, 13, -24, 'M-38 0A38 13 0 0 0 38 0') +
+            hi('M36 30Q42 18 53 12', 2.6, 0.85) +
+            circle(68, 7, 5, gold(2.5)) +
+            stars([16, 22, 10], [120, 74, 9], [122, 18, 5.5], [14, 66, 5.5])
+          );
+        }
+        // A dragon behind its wall, and the fire it keeps for anybody who tries to come over.
+        case 'firewall':
+          return (
+            path('M66 48Q92 42 100 14Q106 28 116 20Q114 34 134 28Q124 42 134 52Q120 52 124 68Q110 60 104 74Q98 58 66 48Z', paint(VERM)) +
+            path('M74 48Q96 44 105 30Q108 40 119 38Q112 46 118 54Q108 52 106 61Q98 54 74 48Z', paint(GOLD)) +
+            path('M80 48Q96 47 105 42Q103 48 106 53Q96 51 80 48Z', paint(GOLD_H)) +
+            path('M22 34L2 30L13 45ZM14 50L-2 50L9 63Z', gold(2)) +
+            path('M8 98Q2 58 28 38L10 6Q36 8 48 22Q60 18 74 26Q83 23 90 30L94 40L62 46L85 57Q80 66 68 65L53 62Q42 74 48 98Z', paint(k.C, k.L, 5)) +
+            sh(k, 'M85 57Q80 66 68 65L53 62Q42 74 48 98H32Q28 70 48 56L62 46Z', 0.3) +
+            hi('M20 14Q34 16 44 27M14 78Q14 58 30 46', 3, 0.55) +
+            path('M48 34L63 30Q62 39 54 39Z', gold(1.5)) +
+            circle(57, 34.5, 2, paint(k.T)) +
+            path('M80 43.5L83 51L87 42ZM68 46L71 52.5L75 45Z', paint(VELLUM)) +
+            circle(84, 32, 2.2, paint(k.T)) +
+            rect(3, 79, 130, 21, 3, body(k, 5)) +
+            sh(k, 'M92 81.5H130.5V97.5H80Z', 0.22) +
+            path('M4 89.5H132M32 79V89.5M68 79V89.5M102 79V89.5M18 89.5V100M50 89.5V100M85 89.5V100M116 89.5V100', line(k, 3))
           );
       }
     },

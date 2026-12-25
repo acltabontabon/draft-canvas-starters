@@ -183,20 +183,55 @@ export const professional: Pack = {
     },
   },
   draw: {
-    serviceCard: (k, kind) => {
-      switch (kind) {
-        // A card under a slim header band.
-        case 'generic':
-          return serviceCard(k, 3, 342);
-        // The same card, with a two-slot connector standing out of its left edge. Bottom right
-        // stays clear: the app writes "API" there.
-        case 'api':
-          return serviceCard(k, 15, 330) + rect(3, 44, 28, 44, 5, paint(k.C)) + path('M8 50V82', glint(2.5, 0.4)) + rect(3, 44, 28, 44, 5, edge(k, 4)) + path('M13 58H22M13 74H22', paint('none', k.F, I));
-      }
-    },
+    // A card under a slim header band.
+    serviceCard: (k) => serviceCard(k, 3, 342),
 
     serviceGlyph: (k, kind) => {
       switch (kind) {
+        // A panel of calls, each under its own verb, and the two-slot connector standing out of
+        // its left edge for others to plug into.
+        case 'api':
+          return (
+            lift(k, 24, 6, 102, 88, 8) +
+            card(k, 24, 6, 102, 88, 8, 19) +
+            rect(46, 36, 22, 11, 3, paint(k.C)) +
+            rect(46, 55, 22, 11, 3, spot) +
+            rect(46, 74, 22, 11, 3, paint(k.C)) +
+            path('M78 41.5H113M78 60.5H102M78 79.5H113', ink(k, D + 0.5)) +
+            rect(5, 38, 30, 42, 5, paint(k.C)) +
+            path('M10.5 44V74', glint(2.5, 0.4)) +
+            rect(5, 38, 30, 42, 5, edge(k)) +
+            path('M16 52H26M16 66H26', paint('none', k.F, I))
+          );
+        // A page open in its window: a picture, a few lines, the button, and the pointer on it.
+        case 'web-app':
+          return (
+            lift(k, 5, 6, 121, 86, 8) +
+            card(k, 5, 6, 121, 86, 8, 21) +
+            [17, 28, 39].map((x) => circle(x, 18, 3.4, paint(k.F))).join('') +
+            rect(16, 38, 44, 43, 4, tint(k)) +
+            path('M16 71L31 53L43 67L49 61L60 72V77Q60 81 56 81H20Q16 81 16 77Z', paint(k.C)) +
+            circle(48, 48, 4.5, paint(k.F)) +
+            path('M71 42H115M71 53H103', ink(k, D + 0.5)) +
+            rect(71, 64, 36, 16, 4, spot) +
+            path('M95 66V99L103.5 91.5L109.5 103L117 99L111 88H122Z', paint(k.T, k.K, 4))
+          );
+        // A phone with its apps in rows, and the one just opened coming up off the screen.
+        case 'mobile-app':
+          return (
+            lift(k, 37, 4, 50, 93, 9, 4) +
+            rect(37, 4, 50, 93, 9, paint(k.C)) +
+            path('M42.5 17V12Q42.5 9.5 45 9.5H52', glint(2.5, 0.45)) +
+            rect(43, 16, 38, 64, 3, paint(k.F)) +
+            rect(37, 4, 50, 93, 9, edge(k)) +
+            path('M57 88.5H67', paint('none', k.F, D)) +
+            [22, 41, 60].map((y) => rect(48, y, 12, 12, 3, paint(k.L))).join('') +
+            rect(66, 60, 12, 12, 3, paint(k.L)) +
+            rect(66, 22, 12, 12, 3, paint(k.L)) +
+            rect(67, 31, 33, 33, 9, paint(k.K, k.K, 6)) +
+            rect(67, 31, 33, 33, 9, paint(AMBER, k.L, W)) +
+            path('M77 55V48M83.5 55V41M90 55V45', paint('none', NIGHT, 4))
+          );
         // A cog turning over a conveyor that carries two jobs: one waiting, one done.
         case 'worker':
           return (
@@ -285,6 +320,71 @@ export const professional: Pack = {
             path(shield, edge(k)) +
             path('M47 38H89M49 68H87', paint('none', k.F, 5.5)) +
             circle(68, 53, 5.5, spot)
+          );
+        }
+        // A key with a lambda on it, and the button that runs it.
+        case 'function':
+          return (
+            lift(k, 20, 5, 88, 88, 15) +
+            rect(20, 5, 88, 88, 15, paint(k.C)) +
+            path('M20 78V78Q20 93 35 93H93Q108 93 108 78V20Q108 5 93 5Z', dusk(0.18)) +
+            path('M26.5 34V24Q26.5 11.5 39 11.5H56', glint(3, 0.45)) +
+            rect(20, 5, 88, 88, 15, edge(k)) +
+            path('M44 26C55 26 57 31 60 39L76 73M62 45L46 73', paint('none', k.F, 9)) +
+            circle(102, 76, 24, paint(k.K)) +
+            circle(102, 76, 18, paint(AMBER, k.L, W)) +
+            path('M97 68L110 76L97 84Z', paint(NIGHT, NIGHT, 3))
+          );
+        // A rack of three machines on its feet, one of them hard at it.
+        case 'server':
+          return (
+            path('M30 98V101M106 98V101', ink(k, 8)) +
+            lift(k, 14, 4, 106, 92, 8) +
+            rect(14, 4, 106, 92, 8, paint(k.C)) +
+            path('M22 9.5H112', glint(2.5, 0.4)) +
+            rect(14, 4, 106, 92, 8, edge(k)) +
+            [15, 41, 67]
+              .map(
+                (y, i) =>
+                  rect(24, y, 86, 20, 3, paint(k.F)) +
+                  rect(84, y, 26, 20, 3, tint(k)) +
+                  circle(35, y + 10, 4.6, i === 1 ? spot : paint(k.L)) +
+                  path(`M48 ${y + 10}H64`, ink(k, D)) +
+                  path(`M78 ${y + 5.5}V${y + 14.5}M88 ${y + 5.5}V${y + 14.5}M98 ${y + 5.5}V${y + 14.5}`, ink(k, D)),
+              )
+              .join('')
+          );
+        // A wall in its courses, and the fire that stands in front of it.
+        case 'firewall': {
+          const flame = 'M66 17C70 34 92 45 92 70C92 87 80 98 66 98C52 98 40 87 40 71C40 60 45 53 51 46C52 54 55 59 60 60C57 45 60 30 66 17Z';
+          return (
+            lift(k, 6, 12, 120, 82, 6) +
+            rect(6, 12, 120, 82, 6, paint(k.F)) +
+            path('M46 12H86V32.5H46ZM6 32.5H26V53H6ZM106 53V73.5H126V53ZM86 53V73.5H106V53Z', paint(k.C)) +
+            path('M6 73.5H26V94H12Q6 94 6 88ZM106 32.5H126V53H106ZM86 12H120Q126 12 126 18V32.5H86Z', tint(k)) +
+            path('M6 32.5H126M6 53H126M6 73.5H126M46 12V32.5M86 12V32.5M26 32.5V53M106 32.5V53M86 53V73.5M26 73.5V94M106 73.5V94', edge(k, D)) +
+            rect(6, 12, 120, 82, 6, edge(k)) +
+            path(flame, paint(k.F, k.F, 13)) +
+            path(flame, paint(AMBER, k.L, W)) +
+            path('M66 60C69 69 79 73 79 83C79 90 73 94 66 94C59 94 53 90 53 83C53 74 63 70 66 60Z', paint(WHITE))
+          );
+        }
+        // The cloud everybody draws, and the world that is on the other side of it.
+        case 'internet': {
+          const cloud = 'M34 92C16 92 5 81 5 66C5 53 14 43 27 41C29 23 43 10 61 10C76 10 89 19 94 33C109 34 121 46 121 63C121 80 108 92 92 92Z';
+          return (
+            group('translate(4 5)', path(cloud, tint(k))) +
+            path(cloud, paint(k.F)) +
+            path('M6 71C10 84 21 92 34 92H92C107 92 119 82 121 66C114 75 104 79 92 79H36C23 79 12 77 6 71Z', tint(k)) +
+            path('M34 34C38 24 47 18 59 17', glint(3, 0.5)) +
+            path(cloud, edge(k)) +
+            circle(99, 69, 34, paint(k.K)) +
+            circle(99, 69, 27, paint(k.C)) +
+            path(crescent(99, 69, 26, 1.7), dusk(0.22)) +
+            path('M72 69H126M99 42V96', paint('none', k.F, D)) +
+            ellipse(99, 69, 12.5, 27, paint('none', k.F, D)) +
+            circle(99, 69, 27, edge(k)) +
+            circle(111.5, 69, 6, paint(AMBER, k.F, 2.5))
           );
         }
       }
