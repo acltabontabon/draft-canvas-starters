@@ -271,22 +271,23 @@ export const matchPoint: Pack = {
             path('M69 74V100', ink(k.L, M))
           );
         // The server: ball up, racket back, and everybody waits on it. The whole game starts here.
+        // The toss is well forward, so an arrow coming down on the left lands on the ball.
         case 'server':
           return (
-            ground(k, 64, 101, 42) +
-            path('M58 72L42 97M76 72L92 82L87 98', ink(k.L, 11)) +
-            path('M44 98H31M88 99H77', paint('none', CLAY, 8)) +
-            path('M53 45L34 27', ink(k.L, 11)) +
-            path('M83 45L102 52L107 38', ink(k.L, 11)) +
+            ground(k, 67, 101, 42) +
+            path('M61 72L45 97M79 72L95 82L90 98', ink(k.L, 11)) +
+            path('M47 98H34M91 99H80', paint('none', CLAY, 8)) +
+            path('M57 46L29 32', ink(k.L, 11)) +
+            path('M86 45L103 52L107 38', ink(k.L, 11)) +
             group('rotate(16 107 40)', path('M107 42V26', ink(k.L, 11)) + path('M107 40V27', ink(WOOD, 5)) + racket(k, 107, 13, 13, 15, M)) +
-            path('M52 66H84L88 82H72L68 76L62 83H47Z', block(k, M)) +
-            path('M48 42Q67 33 88 42L84 68H53Z', flat(WHITE)) +
-            shade(k, 'M72 38Q80 38 88 42L84 68H70Q78 54 72 38Z') +
-            path('M48 42Q67 33 88 42L84 68H53Z', ink(k.L, W)) +
-            circle(65, 22, 15, body(k)) +
-            path('M51 16Q55 7 65 7Q76 7 79.500 17Q65 11 51 16Z', flat(k.L)) +
-            path('M50.500 20Q65 13 80 21', ink(CLAY, 6)) +
-            ball(25, 11, 10)
+            path('M55 66H87L91 82H75L71 76L65 83H50Z', block(k, M)) +
+            path('M51 42Q70 33 91 42L87 68H56Z', flat(WHITE)) +
+            shade(k, 'M75 38Q83 38 91 42L87 68H73Q81 54 75 38Z') +
+            path('M51 42Q70 33 91 42L87 68H56Z', ink(k.L, W)) +
+            circle(69, 23, 14, body(k)) +
+            path('M56 17Q60 9 69 9Q79 9 82.500 18Q69 12 56 17Z', flat(k.L)) +
+            path('M55.500 21Q69 14 83 22', ink(CLAY, 6)) +
+            ball(19, 13, 10)
           );
         // A cloud over the courts, and the only sun that counts coming out from behind it.
         case 'internet':
